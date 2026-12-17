@@ -192,7 +192,7 @@ export default function BankListPdf({ data = [], generatedAt }) {
           <Image src={grayscaleLogo} style={styles.logo} />
           <Text style={styles.name}>Demo Trading Ltd.</Text>
           <Text>
-            OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.
+            OFFICE: 123 Business Avenue, Suite 100, Demo City.
           </Text>
           <Text>+880 1700-000001 (Office) +880 1700-000013 (IP)</Text>
           <Text>

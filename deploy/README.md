@@ -65,7 +65,7 @@ would disappear from the VPS checkout.
 ## 2. Build
 
 The build context is the **repository root**, so both compose files live in
-`deploy/` and use `context: ../..`.
+`deploy/` and use `context: ..`.
 
 ```bash
 # from the repository root (sales/)

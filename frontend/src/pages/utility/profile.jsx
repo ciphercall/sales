@@ -117,7 +117,7 @@ const profile = () => {
                       LOCATION
                     </div>
                     <div className="text-base text-slate-600 dark:text-slate-50">
-                      Home# 320/N, Road# 71/B, Mohakhali, Dhaka-1207, Bangladesh
+                      Demo Address, Demo City
                     </div>
                   </div>
                 </li>
