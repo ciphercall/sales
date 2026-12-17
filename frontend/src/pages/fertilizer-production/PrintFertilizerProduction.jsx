@@ -1,0 +1,177 @@
+import React, { useState, useEffect, useMemo } from "react";
+import Card from "@/components/ui/Card";
+import Th from "@/components/ui/print-table/Th";
+import Td from "@/components/ui/print-table/Td";
+
+// Services
+import { Link, useSearchParams } from "react-router-dom";
+import Button from "@/components/ui/Button";
+import LetterHead from "@/components/encaps/print/LetterHead";
+import FeedProductionService from "./../../services/FeedProductionService";
+import Signature from "@/components/ui/Signature";
+import dayjs from "dayjs";
+import { sectorLabel } from "@/services/SectorService";
+
+const columns = [
+  "ID",
+  "productionId",
+  "Product",
+  "Sector",
+  "Qty",
+  "P Date",
+  "Exp Date",
+  "Note",
+  "Status",
+];
+
+const PrintFertilizerProduction = () => {
+  // farm Feed Production list
+  const [farmfeedproductions, setFarmFeedProductions] = useState([]);
+
+  // This gets the params from URL
+  const [searchParams] = useSearchParams();
+
+  async function getAllFZPro(sp = null) {
+    try {
+      // Declare variables like this
+      let filterFeedProduction,
+        filterSector,
+        filterChildCategory,
+        filterProduct,
+        filterStatus,
+        start,
+        end,
+        page = 1, // Default to page 1 (1-based)
+        limit = 1000;
+      // if sp exists then take the values conditionally
+      if (sp) {
+        filterFeedProduction = sp.get("filterFeedProduction");
+        filterSector = sp.get("filterSector");
+        filterChildCategory = sp.get("filterChildCategory");
+        filterProduct = sp.get("filterProduct");
+        filterStatus = sp.get("filterStatus");
+        start = sp.get("start");
+        end = sp.get("end");
+      }
+      const data = await new FeedProductionService().getAllFZPro(
+        filterFeedProduction,
+        filterSector,
+        filterChildCategory,
+        filterProduct,
+        filterStatus,
+        start,
+        end,
+        page, // Pass 1-based page to API
+        limit,
+      );
+      //setFarmFeedProductions(data);
+      setFarmFeedProductions(data.mergedData);
+    } catch (err) {
+      console.log(err);
+    }
+  }
+
+  function print() {
+    window.print();
+  }
+
+  // Runs once, to get data
+  useEffect(() => {
+    // Call with params from URL
+    getAllFZPro(searchParams);
+  }, []);
+
+  const totalQty = farmfeedproductions.reduce(
+    (sum, item) => sum + (parseFloat(item.qty) || 0),
+    0,
+  );
+
+  // Date range
+  const dateRangeText = React.useMemo(() => {
+    const s = searchParams.get("start");
+    const e = searchParams.get("end");
+
+    const fmt = (d) => dayjs(d).format("MMMM D, YYYY");
+    const hasValid = (d) => !!d && dayjs(d).isValid();
+
+    if (hasValid(s) && hasValid(e)) return `${fmt(s)} - ${fmt(e)}`;
+    if (hasValid(s)) return fmt(s);
+    if (hasValid(e)) return fmt(e);
+    return "";
+  }, [searchParams]);
+
+  return (
+    <div>
+      <LetterHead />
+
+      <div className="flex gap-4 print:hidden">
+        <Button
+          onClick={() => print()}
+          text={"Print"}
+          icon={"heroicons:printer"}
+          className="btn-sm bg-success-600 text-white"
+        />
+        <Link to="/fz-productions">
+          <Button
+            text={"Go Back"}
+            icon={"heroicons:arrow-left"}
+            className="btn-sm bg-primary-600 text-white"
+          />
+        </Link>
+      </div>
+      <h5 className="print-black text-center">Fertilizer Production</h5>
+      {dateRangeText && (
+        <p className="print:text-black mb-4 text-center text-sm font-bold">
+          {dateRangeText}
+        </p>
+      )}
+      <table className="mt-4 min-w-full table-fixed border-collapse border border-slate-600 dark:border-slate-700">
+        <thead>
+          <tr>
+            {columns.map((column, i) => (
+              <Th key={i}>{column}</Th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="bg-white">
+          {farmfeedproductions.map((ffp, i) => (
+            <tr key={i}>
+              <Td>{ffp.id}</Td>
+              <Td>{ffp.productionId}</Td>
+              <Td>{ffp.product?.productName}</Td>
+              <Td>{sectorLabel(ffp.sector)}</Td>
+              <Td>{ffp.qty}</Td>
+              <Td>{ffp.productionDate}</Td>
+              <Td>{ffp.expDate}</Td>
+              <Td>{ffp.note}</Td>
+              <Td>{ffp.status}</Td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot className="font-semibold">
+          <tr>
+            <td colSpan={4} className="pr-2 text-right">
+              Total
+            </td>
+            <Td>{totalQty}</Td>
+            <Td></Td>
+            <Td></Td>
+            <Td></Td>
+            <Td></Td>
+          </tr>
+        </tfoot>
+      </table>
+      {/* Signature Section */}
+      <div className="mt-6 hidden w-full justify-between text-sm print:flex">
+        <div className="text-center">
+          <Signature name="Prepared By" />
+        </div>
+        <div className="text-center">
+          <Signature name="Approved By" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PrintFertilizerProduction;

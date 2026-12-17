@@ -1,0 +1,154 @@
+{
+  "id": 3624,
+  "chicksId": "CSO25123624",
+  "booking": {
+    "id": null,
+    "cBookingId": null,
+    "dealerCode": null,
+    "tradeName": null,
+    "zoneName": null,
+    "advanceAmount": null
+  },
+  "saleCategory": {
+    "id": 4,
+    "name": "Chicks",
+    "companyId": 3
+  },
+  "dealer": {
+    "id": 272,
+    "tradeName": "Bepari Poultry Farm & Feed (Shibchar,Madaripur)",
+    "dealerCode": "DLR250272",
+    "contactPerson": "Md.Omar Faruk",
+    "phone": "01754416277",
+    "zoneName": "Zone A"
+  },
+  "dealerBalance": -76277,
+  "chicksBalance": -35320,
+  "sector": {
+    "id": 25,
+    "name": "Sanabandha Hatchery",
+    "description": null
+  },
+  "company": {
+    "id": 3,
+    "nameEn": "Demo Trading Ltd."
+  },
+  "commission": {
+    "id": null,
+    "commissionNo": null
+  },
+  "cZone": {
+    "id": 2,
+    "zoneName": "Cumilla Zone"
+  },
+  "routeIds": [13, 22],
+  "routes": [
+    {
+      "id": 13,
+      "name": "13. Tangail to Mymensingh"
+    },
+    {
+      "id": 22,
+      "name": "22.Tangail To Hobigonj-2"
+    }
+  ],
+  "saleType": "Wholesale",
+  "employee": {
+    "id": 181,
+    "employeeId": 1779,
+    "employeeName": "A.M. FUAD BIN JAZ (emp-1779)"
+  },
+  "isMultiDelivery": true,
+  "deliveryAddress": "শিবচর, মাদারিপুর",
+  "dueAmount": "311661",
+  "totalAmount": "311661",
+  "subTotal": "311661",
+  "discount": "0",
+  "discountType": "percentage",
+  "fDiscount": "0",
+  "vat": "0",
+  "invoiceDate": "2025-12-28",
+  "dueDate": "2025-12-28",
+  "pOverRideBy": null,
+  "transportCost": "0",
+  "othersCost": [],
+  "paymentStatus": "DUE",
+  "paymentType": "Bank Transfer",
+  "note": null,
+  "hNote": null,
+  "crBy": "Super Admin",
+  "appBy": null,
+  "authBy": null,
+  "status": "pending",
+  "chicks_details": [
+    {
+      "id": 9720,
+      "chicks": {
+        "id": 3624,
+        "chicksId": "CSO25123624"
+      },
+      "product": {
+        "id": 65,
+        "productName": "Broiler Ep (A-Grade)",
+        "sizeOrWeight": "40.00",
+        "shortName": "Broiler Ep (A-Grade)"
+      },
+      "category": {
+        "id": 4,
+        "name": "Chicks",
+        "companyId": 3
+      },
+      "subCategory": {
+        "id": 20,
+        "subCategoryName": "Broiler"
+      },
+      "childCategory": {
+        "id": null,
+        "childCategoryName": null
+      },
+      "invoiceName": "Broiler Ep (A-Grade)",
+      "boxQty": 41.68,
+      "saleQty": "1667.00",
+      "dQty": "1667.00",
+      "zonePrice": "56",
+      "salePrice": "51",
+      "batchNo": "25-60-B-119",
+      "note": null
+    },
+    {
+      "id": 9721,
+      "chicks": {
+        "id": 3624,
+        "chicksId": "CSO25123624"
+      },
+      "product": {
+        "id": 65,
+        "productName": "Broiler Ep (A-Grade)",
+        "sizeOrWeight": "40.00",
+        "shortName": "Broiler Ep (A-Grade)"
+      },
+      "category": {
+        "id": 4,
+        "name": "Chicks",
+        "companyId": 3
+      },
+      "subCategory": {
+        "id": 20,
+        "subCategoryName": "Broiler"
+      },
+      "childCategory": {
+        "id": null,
+        "childCategoryName": null
+      },
+      "invoiceName": "Broiler Ep (A-Grade)",
+      "boxQty": 111.1,
+      "saleQty": "4444.00",
+      "dQty": "4444.00",
+      "zonePrice": "56",
+      "salePrice": "51",
+      "batchNo": "25-60-C-123",
+      "note": null
+    }
+  ],
+  "chicks_returns": []
+}

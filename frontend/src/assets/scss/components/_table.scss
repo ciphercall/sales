@@ -1,0 +1,11 @@
+.table-th {
+  @apply px-5 py-3 text-xs font-semibold capitalize text-slate-900 dark:text-slate-100 ltr:text-center rtl:text-center;
+}
+
+.table-td {
+  @apply border-slate-200 px-6 py-3 text-xs font-normal capitalize text-slate-900 dark:border-slate-600 dark:text-slate-100 ltr:text-center rtl:text-center;
+}
+
+.table-checkbox {
+  @apply relative h-4 w-4 rounded before:absolute before:inset-0 before:m-[-0.7px] before:flex before:h-[18px] before:w-[18px] before:flex-col before:items-center before:justify-center before:rounded before:bg-slate-100 checked:before:bg-slate-900 checked:before:leading-[10px] checked:before:ring-2 checked:before:ring-black-500 checked:before:ring-offset-2 checked:before:content-[url("https://api.iconify.design/heroicons-outline/check.svg?color=white")] dark:before:bg-slate-500 checked:before:dark:ring-slate-700 checked:before:dark:ring-offset-0;
+}

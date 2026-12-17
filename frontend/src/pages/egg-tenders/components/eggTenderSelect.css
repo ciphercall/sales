@@ -1,0 +1,41 @@
+/*
+ * Page scoped option surfaces for the react-select menus on the Egg Tender form.
+ *
+ * The global rules in app.css
+ *   .dashcode-app .select__menu .select__menu-list .select__option.select__option--is-selected
+ * have specificity 0,5,0 and beat react-select's own emotion class (0,1,0),
+ * which painted the selected dealer rows navy in light mode. The extra
+ * `.egg-tender-select` menu class (passed through react-select `classNames`)
+ * lifts these rules above the global ones.
+ *
+ * Order matters: focused is declared first so a row that is focused AND
+ * selected keeps the selected surface.
+ */
+body.dashcode-app
+  .select__menu.egg-tender-select
+  .select__menu-list
+  .select__option.select__option--is-focused {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+body.dashcode-app
+  .select__menu.egg-tender-select
+  .select__menu-list
+  .select__option.select__option--is-selected {
+  background-color: #ecfdf5;
+  color: #0f172a;
+}
+body.dark.dashcode-app
+  .select__menu.egg-tender-select
+  .select__menu-list
+  .select__option.select__option--is-focused {
+  background-color: rgba(51, 65, 85, 0.6);
+  color: #f1f5f9;
+}
+body.dark.dashcode-app
+  .select__menu.egg-tender-select
+  .select__menu-list
+  .select__option.select__option--is-selected {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #f8fafc;
+}

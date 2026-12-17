@@ -1,0 +1,6 @@
+.badge {
+  @apply inline-flex whitespace-nowrap rounded-[.358rem] px-2 py-1 align-baseline text-xs font-semibold capitalize;
+  &.pill {
+    @apply rounded-[999px];
+  }
+}

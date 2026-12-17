@@ -1,0 +1,133 @@
+@import "./movingBorder.css";
+
+@media print {
+  /* Ensure the flex direction for print is always row (PC layout) */
+  /* .force-print-pc-layout {
+    flex-direction: row !important;
+  } */
+
+  /* Ensure table or large layout visibility for print */
+  /* /* .hide-for-print {
+    visibility: hidden !important;
+  } */
+
+  .show-for-print {
+    visibility: visible !important;
+  }
+  /* Hide everything by default */
+  /* body * {
+    display: none;
+  } */
+
+  /*.hide-for-print {*/
+  /*  display: none;*/
+  /*}*/
+
+  body {
+    /* display: none; */
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-invoice {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  @page {
+    margin: 0;
+  }
+}
+/* global.css বা tailwind.config.js এ */
+.bg-approx {
+  background-color: #fff7e6 !important; /* light orange */
+  color: black;
+}
+.bg-finalized {
+  background-color: #a7ffc3 !important; /* light green */
+  color: black;
+}
+
+.custom-table .p-datatable-tbody td {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.custom-table .p-datatable-thead th {
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  /* background-color: aliceblue; */
+}
+
+.custom-table .p-column-header-content {
+  justify-content: center;
+}
+
+/* index.css */
+.card-test {
+  background: var(--surface-card);
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.flatpickr-input {
+  @apply bg-[center_right_0.75rem] bg-no-repeat pr-10;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z'/%3E%3C/svg%3E");
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation-name: fade-in-up;
+  animation-timing-function: ease-out;
+}
+
+/* Moving border */
+.moving-border {
+  animation: moveBorder 15s linear infinite;
+}
+
+@keyframes moveBorder {
+  0% {
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  25% {
+    top: 0;
+    left: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    top: 100%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  75% {
+    top: 100%;
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  100% {
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+  }
+}

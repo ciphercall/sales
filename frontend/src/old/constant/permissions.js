@@ -1,0 +1,1247 @@
+const permissions = {
+  suspenseIssue: {
+    create: 'tripSuspenseIssue.create', read: 'tripSuspenseIssue.read',
+    update: 'tripSuspenseIssue.update', delete: 'tripSuspenseIssue.delete',
+    print: 'tripSuspenseIssue.print', status: 'tripSuspenseIssue.status', multi: 'tripSuspenseIssue.multi',
+  },
+  exSettle: {
+    read: "exSettle.read",
+    create: "exSettle.create",
+    print: "exSettle.print",
+    status: "exSettle.status",
+    expStatus: "exSettle.expStatus",
+    delete: "exSettle.delete",
+  },
+  gpsDashboard: { read: "gpsDashboard.read" },
+  employee: {
+    create: "employee.create",
+    read: "employee.read",
+    update: "employee.update",
+    delete: "employee.delete",
+    print: "employee.print",
+    approved: "employee.approved",
+  },
+  user: {
+    create: "user.create",
+    read: "user.read",
+    update: "user.update",
+    delete: "user.delete",
+    print: "user.print",
+    approved: "user.approved",
+  },
+  dealer: {
+    create: "dealer.create",
+    read: "dealer.read",
+    update: "dealer.update",
+    delete: "dealer.delete",
+    print: "dealer.print",
+    approved: "dealer.approved",
+  },
+  product: {
+    create: "product.create",
+    read: "product.read",
+    update: "product.update",
+    delete: "product.delete",
+    print: "product.print",
+    approved: "product.approved",
+  },
+  category: {
+    create: "category.create",
+    read: "category.read",
+    update: "category.update",
+    delete: "category.delete",
+    print: "category.print",
+    approved: "category.approved",
+  },
+  subCategory: {
+    create: "subCategory.create",
+    read: "subCategory.read",
+    update: "subCategory.update",
+    delete: "subCategory.delete",
+    print: "subCategory.print",
+    approved: "subCategory.approved",
+  },
+  childCategory: {
+    create: "childCategory.create",
+    read: "childCategory.read",
+    update: "childCategory.update",
+    delete: "childCategory.delete",
+    print: "childCategory.print",
+    approved: "childCategory.approved",
+  },
+  salesOrder: {
+    create: "salesOrder.create",
+    read: "salesOrder.read",
+    update: "salesOrder.update",
+    delete: "salesOrder.delete",
+    print: "salesOrder.print",
+    approved: "salesOrder.approved",
+    invoiceChallan: "salesOrder.invoiceChallan",
+    invoice: "salesOrder.invoice",
+    challan: "salesOrder.challan",
+    saleAuthorized: "salesOrder.saleAuthorized",
+    salesDetails: "salesOrder.salesDetails",
+    salesReturns: "salesOrder.salesReturns",
+  },
+  salesReturn: {
+    create: "salesReturn.create",
+    read: "salesReturn.read",
+    update: "salesReturn.update",
+    delete: "salesReturn.delete",
+    print: "salesReturn.print",
+    approved: "salesReturn.approved",
+  },
+  salesDraft: {
+    read: "salesDraft.read",
+    delete: "salesDraft.delete",
+    print: "salesDraft.print",
+  },
+  salesBooking: {
+    create: "salesBooking.create",
+    read: "salesBooking.read",
+    update: "salesBooking.update",
+    delete: "salesBooking.delete",
+    print: "salesBooking.print",
+    approved: "salesBooking.approved",
+  },
+  stockAdjustment: {
+    create: "stockAdjustment.create",
+    read: "stockAdjustment.read",
+    update: "stockAdjustment.update",
+    delete: "stockAdjustment.delete",
+    print: "stockAdjustment.print",
+    approved: "stockAdjustment.approved",
+  },
+  farmEggProduction: {
+    create: "farmEggProduction.create",
+    read: "farmEggProduction.read",
+    update: "farmEggProduction.update",
+    delete: "farmEggProduction.delete",
+    print: "farmEggProduction.print",
+    approved: "farmEggProduction.approved",
+    status: "farmEggProduction.status",
+  },
+  epLedger: {
+    read: "epLedger.read",
+    print: "epLedger.print",
+  },
+  eggTransfer: {
+    create: "eggTransfer.create",
+    read: "eggTransfer.read",
+    update: "eggTransfer.update",
+    delete: "eggTransfer.delete",
+    print: "eggTransfer.print",
+    approved: "eggTransfer.approved",
+    posChallan: "eggTransfer.posChallan",
+    challan: "eggTransfer.challan",
+  },
+  eggReceive: {
+    create: "eggReceive.create",
+    read: "eggReceive.read",
+    update: "eggReceive.update",
+    delete: "eggReceive.delete",
+    print: "eggReceive.print",
+    approved: "eggReceive.approved",
+  },
+  zone: {
+    create: "zone.create",
+    read: "zone.read",
+    update: "zone.update",
+    delete: "zone.delete",
+    print: "zone.print",
+  },
+  eggStock: {
+    read: "eggStock.read",
+    print: "eggStock.print",
+  },
+  eggTender: {
+    create: "eggTender.create",
+    read: "eggTender.read",
+    update: "eggTender.update",
+    delete: "eggTender.delete",
+    print: "eggTender.print",
+    sendSms: "eggTender.sendSms",
+    status: "eggTender.status",
+    selectPrice: "eggTender.selectPrice",
+  },
+  eggBid: {
+    read: "eggBid.read",
+    update: "eggBid.update",
+    delete: "eggBid.delete",
+    sale: "eggBid.sale",
+    print: "eggBid.print",
+  },
+  eggMessage: {
+    read: "eggMessage.read",
+    fetch: "eggMessage.fetch",
+    resolve: "eggMessage.resolve",
+    print: "eggMessage.print",
+  },
+  discountLedger: {
+    create: "discountLedger.create",
+    read: "discountLedger.read",
+    update: "discountLedger.update",
+    delete: "discountLedger.delete",
+    print: "discountLedger.print",
+    approved: "discountLedger.approved",
+  },
+  quantityType: {
+    create: "quantityType.create",
+    read: "quantityType.read",
+    update: "quantityType.update",
+    delete: "quantityType.delete",
+  },
+  unit: {
+    create: "unit.create",
+    read: "unit.read",
+    update: "unit.update",
+    delete: "unit.delete",
+    print: "unit.print",
+    approved: "unit.approved",
+  },
+  paymentType: {
+    create: "paymentType.create",
+    read: "paymentType.read",
+    update: "paymentType.update",
+    delete: "paymentType.delete",
+  },
+  bankList: {
+    create: "bankList.create",
+    read: "bankList.read",
+    update: "bankList.update",
+    delete: "bankList.delete",
+    print: "bankList.print",
+    approved: "bankList.approved",
+  },
+  dailyPrice: {
+    create: "dailyPrice.create",
+    read: "dailyPrice.read",
+    update: "dailyPrice.update",
+    delete: "dailyPrice.delete",
+    print: "dailyPrice.print",
+    approved: "dailyPrice.approved",
+  },
+  dailyPriceHistory: {
+    read: "dailyPriceHistory.read",
+    print: "dailyPriceHistory.print",
+  },
+  sms: {
+    create: "sms.create",
+    read: "sms.read",
+    update: "sms.update",
+    delete: "sms.delete",
+    print: "sms.print",
+    approved: "sms.approved",
+  },
+  company: {
+    create: "company.create",
+    read: "company.read",
+    update: "company.update",
+    delete: "company.delete",
+    print: "company.print",
+    approved: "company.approved",
+  },
+  sector: {
+    create: "sector.create",
+    read: "sector.read",
+    update: "sector.update",
+    delete: "sector.delete",
+    print: "sector.print",
+    approved: "sector.approved",
+  },
+  department: {
+    create: "department.create",
+    read: "department.read",
+    update: "department.update",
+    delete: "department.delete",
+    print: "department.print",
+    approved: "department.approved",
+  },
+  designation: {
+    create: "designation.create",
+    read: "designation.read",
+    update: "designation.update",
+    delete: "designation.delete",
+    print: "designation.print",
+    approved: "designation.approved",
+  },
+
+  hrSetting: {
+    create: "hrSetting.create",
+    read: "hrSetting.read",
+    update: "hrSetting.update",
+    delete: "hrSetting.delete",
+    print: "hrSetting.print",
+    approved: "hrSetting.approved",
+  },
+  roles: {
+    create: "roles.create",
+    read: "roles.read",
+    update: "roles.update",
+    delete: "roles.delete",
+    print: "roles.print",
+    approved: "roles.approved",
+  },
+  permissions: {
+    create: "permissions.create",
+    read: "permissions.read",
+    update: "permissions.update",
+    delete: "permissions.delete",
+    print: "permissions.print",
+    approved: "permissions.approved",
+  },
+  userActivity: {
+    read: "userActivity.read",
+    delete: "userActivity.delete",
+    print: "userActivity.print",
+  },
+  logActivity: {
+    read: "logActivity.read",
+    delete: "logActivity.delete",
+    print: "logActivity.print",
+  },
+  accClass: {
+    create: "accClass.create",
+    read: "accClass.read",
+  },
+  accGroup: {
+    create: "accGroup.create",
+    read: "accGroup.read",
+    update: "accGroup.update",
+  },
+  accSubGroup: {
+    create: "accSubGroup.create",
+    read: "accSubGroup.read",
+    update: "accSubGroup.update",
+  },
+  accLedgerName: {
+    create: "accLedgerName.create",
+    read: "accLedgerName.read",
+    update: "accLedgerName.update",
+    delete: "accLedgerName.delete",
+    print: "accLedgerName.print",
+  },
+  comLedger: {
+    read: "comLedger.read",
+    print: "comLedger.print",
+  },
+  chartLedger: {
+    read: "chartLedger.read",
+    print: "chartLedger.print",
+  },
+  balanceSheet: {
+    read: "balanceSheet.read",
+    print: "balanceSheet.print",
+  },
+  trialBalance: {
+    read: "trialBalance.read",
+    print: "trialBalance.print",
+  },
+  chartOfAccounts: {
+    read: "chartOfAccounts.read",
+    print: "chartOfAccounts.print",
+  },
+  delLedger: {
+    read: "delLedger.read",
+    print: "delLedger.print",
+  },
+  delClosingBalance: {
+    read: "delClosingBalance.read",
+    print: "delClosingBalance.print",
+  },
+  eggSalePeriodReport: {
+    read: "eggSalePeriodReport.read",
+    print: "eggSalePeriodReport.print",
+  },
+  eggSaleTotalReport: {
+    read: "eggSaleTotalReport.read",
+    print: "eggSaleTotalReport.print",
+  },
+  bankLedger: {
+    read: "bankLedger.read",
+    print: "bankLedger.print",
+  },
+  bankClosing: {
+    read: "bankClosing.read",
+    print: "bankClosing.print",
+  },
+  btInfo: {
+    create: "btInfo.create",
+    read: "btInfo.read",
+    update: "btInfo.update",
+    delete: "btInfo.delete",
+    print: "btInfo.print",
+    approved: "btInfo.approved",
+  },
+  jEntry: {
+    create: "jEntry.create",
+    read: "jEntry.read",
+    update: "jEntry.update",
+    delete: "jEntry.delete",
+    print: "jEntry.print",
+    approved: "jEntry.approved",
+  },
+  prInfo: {
+    create: "prInfo.create",
+    read: "prInfo.read",
+    update: "prInfo.update",
+    delete: "prInfo.delete",
+    print: "prInfo.print",
+    approved: "prInfo.approved",
+
+    // Dropdown status permissions
+    authorized: "prInfo.authorized",
+    finalApproved: "prInfo.finalApproved",
+  },
+  expenedDesert: {
+    create: "expenedDesert.create",
+    read: "expenedDesert.read",
+    update: "expenedDesert.update",
+    delete: "expenedDesert.delete",
+    print: "expenedDesert.print",
+    approved: "expenedDesert.approved",
+
+    // Dropdown status permissions
+    authorized: "expenedDesert.authorized",
+    finalApproved: "expenedDesert.finalApproved",
+  },
+  ppInfo: {
+    create: "ppInfo.create",
+    read: "ppInfo.read",
+    update: "ppInfo.update",
+    delete: "ppInfo.delete",
+    print: "ppInfo.print",
+    approved: "ppInfo.approved",
+    // Dropdown status permissions
+    authorized: "ppInfo.authorized",
+    finalApproved: "ppInfo.finalApproved",
+  },
+  flock: {
+    create: "flock.create",
+    read: "flock.read",
+    update: "flock.update",
+    delete: "flock.delete",
+    approved: "flock.approved",
+  },
+  breed: {
+    create: "breed.create",
+    read: "breed.read",
+    update: "breed.update",
+    delete: "breed.delete",
+    approved: "breed.approved",
+  },
+  newPos: {
+    read: "newPos.read",
+    print: "newPos.print",
+    saleAuthorized: "newPos.saleAuthorized",
+  },
+  salesOrderDelivery: {
+    read: "salesOrderDelivery.read",
+    print: "salesOrderDelivery.print",
+  },
+
+  //
+  invoice: {
+    read: "invoice.read",
+    posInvoice: "posInvoice.read",
+  },
+
+  challan: {
+    read: "challan.read",
+    posChallan: "posChallan.read",
+  },
+
+  //Feed Sales Permission
+  feedTransfer: {
+    create: "feedTransfer.create",
+    read: "feedTransfer.read",
+    update: "feedTransfer.update",
+    delete: "feedTransfer.delete",
+    print: "feedTransfer.print",
+    approved: "feedTransfer.approved",
+    posChallan: "feedTransfer.posChallan",
+    challan: "feedTransfer.challan",
+  },
+  feedFarmProduction: {
+    create: "feedFarmProduction.create",
+    read: "feedFarmProduction.read",
+    update: "feedFarmProduction.update",
+    delete: "feedFarmProduction.delete",
+    print: "feedFarmProduction.print",
+    approved: "feedFarmProduction.approved",
+    status: "feedFarmProduction.status",
+  },
+  feedReceive: {
+    create: "feedReceive.create",
+    read: "feedReceive.read",
+    update: "feedReceive.update",
+    delete: "feedReceive.delete",
+    print: "feedReceive.print",
+    approved: "feedReceive.approved",
+  },
+  feedStock: {
+    read: "feedStock.read",
+    print: "feedStock.print",
+  },
+  fpLedger: {
+    read: "fpLedger.read",
+    print: "fpLedger.print",
+  },
+  feedStockAdjustment: {
+    create: "feedStockAdjustment.create",
+    read: "feedStockAdjustment.read",
+    update: "feedStockAdjustment.update",
+    delete: "feedStockAdjustment.delete",
+    print: "feedStockAdjustment.print",
+    approved: "feedStockAdjustment.approved",
+  },
+
+  feedSalesReturn: {
+    create: "feedSalesReturn.create",
+    read: "feedSalesReturn.read",
+    update: "feedSalesReturn.update",
+    delete: "feedSalesReturn.delete",
+    print: "feedSalesReturn.print",
+    approved: "feedSalesReturn.approved",
+  },
+
+  feedCommission: {
+    create: "feedCommission.create",
+    read: "feedCommission.read",
+    update: "feedCommission.update",
+    delete: "feedCommission.delete",
+    print: "feedCommission.print",
+    approved: "feedCommission.approved",
+  },
+
+  feedBooking: {
+    create: "feedBooking.create",
+    read: "feedBooking.read",
+    update: "feedBooking.update",
+    delete: "feedBooking.delete",
+    print: "feedBooking.print",
+    approved: "feedBooking.approved",
+  },
+  feedOrder: {
+    create: "feedOrder.create",
+    read: "feedOrder.read",
+    update: "feedOrder.update",
+    delete: "feedOrder.delete",
+    print: "feedOrder.print",
+    approved: "feedOrder.approved",
+    invoiceChallanFeed: "feedOrder.invoiceChallanFeed",
+    invoiceFeed: "feedOrder.invoiceFeed",
+    challanFeed: "feedOrder.challanFeed",
+    saleAuthorized: "feedOrder.saleAuthorized",
+    salesDetails: "feedOrder.salesDetails",
+    salesReturns: "feedOrder.salesReturns",
+    salePrice: "feedOrder.salePrice",
+    ledgerButton: "feedOrder.ledgerButton",
+  },
+  feedDraft: {
+    read: "feedDraft.read",
+    delete: "feedDraft.delete",
+    print: "feedDraft.print",
+  },
+  //multi dashboard
+  accDashboard: {
+    read: "accDashboard.read",
+    cardSalesAmount: "accDashboard.cardSalesAmount",
+    cardReturnAmount: "accDashboard.cardReturnAmount",
+    cardNetAmount: "accDashboard.cardNetAmount",
+    cardPaymentAmount: "accDashboard.cardPaymentAmount",
+    cardSalesQty: "accDashboard.cardSalesQty",
+    cardReturnQty: "accDashboard.cardReturnQty",
+    cardNetQty: "accDashboard.cardNetQty",
+    cardProductionQty: "accDashboard.cardProductionQty",
+  },
+  chicksDashboard: {
+    read: "chicksDashboard.read",
+    chicksCard: "chicksDashboard.chicksCard",
+    financialSummary: "chicksDashboard.financialSummary",
+    dailySales: "chicksDashboard.dailySales",
+    distribution: "chicksDashboard.distribution",
+    productBreakdown: "chicksDashboard.productBreakdown",
+    salesPoint: "chicksDashboard.salesPoint",
+    topPerformers: "chicksDashboard.topPerformers",
+    routeTable: "chicksDashboard.routeTable",
+    dateWiseSales: "chicksDashboard.dateWiseSales",
+    dealerTable: "chicksDashboard.dealerTable",
+    productSummary: "chicksDashboard.productSummary",
+  },
+  feedDashboard: {
+    read: "feedDashboard.read",
+    toggleFeedFertilizer: "feedDashboard.toggleFeedFertilizer",
+    feedCard: "feedDashboard.feedCard",
+    financialSummary: "feedDashboard.financialSummary",
+    dailySales: "feedDashboard.dailySales",
+    stockMovement: "feedDashboard.stockMovement",
+    productBreakdown: "feedDashboard.productBreakdown",
+    salesPoint: "feedDashboard.salesPoint",
+    dateWiseSales: "feedDashboard.dateWiseSales",
+    dealerTable: "feedDashboard.dealerTable",
+    productSummary: "feedDashboard.productSummary",
+    topPerformers: "feedDashboard.topPerformers",
+    recentActivities: "feedDashboard.recentActivities",
+    highestDueDealer: "feedDashboard.highestDueDealer",
+  },
+  eggDashboard: {
+    read: "eggDashboard.read",
+    eggCard: "eggDashboard.eggCard",
+    financialSummary: "eggDashboard.financialSummary",
+    dailySales: "eggDashboard.dailySales",
+    stockMovement: "eggDashboard.stockMovement",
+    productBreakdown: "eggDashboard.productBreakdown",
+    salesPoint: "eggDashboard.salesPoint",
+    dateWiseSales: "eggDashboard.dateWiseSales",
+    dealerTable: "eggDashboard.dealerTable",
+    productSummary: "eggDashboard.productSummary",
+    topPerformers: "eggDashboard.topPerformers",
+    highestDueDealer: "eggDashboard.highestDueDealer",
+    recentActivities: "eggDashboard.recentActivities",
+  },
+
+  liveBirdDashboard: {
+    read: "liveBirdDashboard.read",
+    toggleLiveCull: "liveBirdDashboard.toggleLiveCull",
+    birdCard: "liveBirdDashboard.birdCard",
+    financialSummary: "liveBirdDashboard.financialSummary",
+    dailySales: "liveBirdDashboard.dailySales",
+    stockMovement: "liveBirdDashboard.stockMovement",
+    productBreakdown: "liveBirdDashboard.productBreakdown",
+    salesPoint: "liveBirdDashboard.salesPoint",
+    topPerformers: "liveBirdDashboard.topPerformers",
+    dateWiseSales: "liveBirdDashboard.dateWiseSales",
+    dealerTable: "liveBirdDashboard.dealerTable",
+    productSummary: "liveBirdDashboard.productSummary",
+    salePerson: "liveBirdDashboard.salePerson",
+    highestDueDealer: "liveBirdDashboard.highestDueDealer",
+    recentActivities: "liveBirdDashboard.recentActivities",
+  },
+  accountDashboard: {
+    read: "accountDashboard.read",
+    card: "accountDashboard.card",
+    financialSummary: "accountDashboard.financialSummary",
+    transaction: "accountDashboard.transaction",
+    paymentReceive: "accountDashboard.paymentReceive",
+    bankAccount: "accountDashboard.bankAccount",
+    dealerAccount: "accountDashboard.dealerAccount",
+    chartOfAccount: "accountDashboard.chartOfAccount",
+    recentActivity: "accountDashboard.recentActivity",
+  },
+  feedDelivery: {
+    read: "feedDelivery.read",
+    update: "feedDelivery.update",
+    print: "feedDelivery.print",
+  },
+  feedDelClosingBalance: {
+    read: "feedDelClosingBalance.read",
+    print: "feedDelClosingBalance.print",
+  },
+  feedDelLedger: {
+    read: "feedDelLedger.read",
+    print: "feedDelLedger.print",
+  },
+  feedComLedger: {
+    read: "feedComLedger.read",
+    print: "feedComLedger.print",
+  },
+
+  labInfo: {
+    create: "labInfo.create",
+    read: "labInfo.read",
+    update: "labInfo.update",
+    delete: "labInfo.delete",
+    print: "labInfo.print",
+    approved: "labInfo.approved",
+  },
+  labDetail: {
+    read: "labDetail.read",
+    print: "labDetail.print",
+    approved: "labDetail.approved",
+  },
+  labPayment: {
+    create: "labPayment.create",
+    read: "labPayment.read",
+    update: "labPayment.update",
+    delete: "labPayment.delete",
+    print: "labPayment.print",
+    approved: "labPayment.approved",
+  },
+
+  feedDelTargetReport: {
+    read: "feedDelTargetReport.read",
+    print: "feedDelTargetReport.print",
+  },
+
+  feedSaleTotalReport: {
+    read: "feedSaleTotalReport.read",
+    print: "feedSaleTotalReport.print",
+  },
+  feedDepotTotalReport: {
+    read: "feedDepotTotalReport.read",
+    print: "feedDepotTotalReport.print",
+  },
+  //
+  invoiceFeed: {
+    read: "invoiceFeed.read",
+    posInvoiceFeed: "posInvoiceFeed.read",
+  },
+
+  challanFeed: {
+    read: "challanFeed.read",
+    posChallanFeed: "posChallanFeed.read",
+  },
+
+  prReport: {
+    read: "prReport.read",
+    print: "prReport.print",
+  },
+  expendDesertReport: {
+    read: "expendDesertReport.read",
+    print: "expendDesertReport.print",
+  },
+
+  empSalesGroup: {
+    create: "empSalesGroup.create",
+    read: "empSalesGroup.read",
+    update: "empSalesGroup.update",
+    delete: "empSalesGroup.delete",
+    approved: "empSalesGroup.approved",
+  },
+
+  empSalesFlat: {
+    read: "empSalesFlat.read",
+  },
+
+  // Chicks
+  chicksFarmProduction: {
+    create: "chicksFarmProduction.create",
+    read: "chicksFarmProduction.read",
+    update: "chicksFarmProduction.update",
+    delete: "chicksFarmProduction.delete",
+    print: "chicksFarmProduction.print",
+    approved: "chicksFarmProduction.approved",
+    status: "chicksFarmProduction.status",
+  },
+  cpLedger: {
+    read: "cpLedger.read",
+    print: "cpLedger.print",
+  },
+  chicksStock: {
+    read: "chicksStock.read",
+    print: "chicksStock.print",
+  },
+  chicksStockAdjustment: {
+    create: "chicksStockAdjustment.create",
+    read: "chicksStockAdjustment.read",
+    update: "chicksStockAdjustment.update",
+    delete: "chicksStockAdjustment.delete",
+    print: "chicksStockAdjustment.print",
+    approved: "chicksStockAdjustment.approved",
+  },
+  chicksPrice: {
+    create: "chicksPrice.create",
+    read: "chicksPrice.read",
+    update: "chicksPrice.update",
+    delete: "chicksPrice.delete",
+    print: "chicksPrice.print",
+    approved: "chicksPrice.approved",
+  },
+  chicksDailyPrice: {
+    create: "chicksDailyPrice.create",
+    read: "chicksDailyPrice.read",
+    update: "chicksDailyPrice.update",
+    delete: "chicksDailyPrice.delete",
+    print: "chicksDailyPrice.print",
+    approved: "chicksDailyPrice.approved",
+  },
+  chicksDailyPriceHistory: {
+    read: "chicksDailyPriceHistory.read",
+    print: "chicksDailyPriceHistory.print",
+  },
+
+  chicksBooking: {
+    create: "chicksBooking.create",
+    read: "chicksBooking.read",
+    update: "chicksBooking.update",
+    delete: "chicksBooking.delete",
+    print: "chicksBooking.print",
+    approved: "chicksBooking.approved",
+    grade: "chicksBooking.grade",
+    sidePanel: "chicksBooking.sidePanel",
+  },
+  chicksSale: {
+    create: "chicksSale.create",
+    read: "chicksSale.read",
+    update: "chicksSale.update",
+    delete: "chicksSale.delete",
+    print: "chicksSale.print",
+    approved: "chicksSale.approved",
+    salesDetails: "chicksSale.salesDetails",
+    salesReturns: "chicksSale.salesReturns",
+    invoiceChallanChicks: "chicksSale.invoiceChallanChicks",
+    invoiceChicks: "chicksSale.invoiceChicks",
+    challanChicks: "chicksSale.challanChicks",
+    roadDetails: "chicksSale.roadDetails",
+    bookingDetails: "chicksSale.bookingDetails",
+    sidePanelSale: "chicksSale.sidePanelSale",
+    sidePanelStock: "chicksSale.sidePanelStock",
+  },
+  chicksZone: {
+    create: "chicksZone.create",
+    read: "chicksZone.read",
+    update: "chicksZone.update",
+    delete: "chicksZone.delete",
+    print: "chicksZone.print",
+  },
+  chicksVehicle: {
+    create: "chicksVehicle.create",
+    read: "chicksVehicle.read",
+    update: "chicksVehicle.update",
+    delete: "chicksVehicle.delete",
+    print: "chicksVehicle.print",
+    approved: "chicksVehicle.approved",
+  },
+  chicksDriver: {
+    create: "chicksDriver.create",
+    read: "chicksDriver.read",
+    update: "chicksDriver.update",
+    delete: "chicksDriver.delete",
+    print: "chicksDriver.print",
+    approved: "chicksDriver.approved",
+  },
+  chicksRoute: {
+    create: "chicksRoute.create",
+    read: "chicksRoute.read",
+    update: "chicksRoute.update",
+    delete: "chicksRoute.delete",
+    print: "chicksRoute.print",
+    approved: "chicksRoute.approved",
+  },
+  chicksDistribution: {
+    create: "chicksDistribution.create",
+    read: "chicksDistribution.read",
+    update: "chicksDistribution.update",
+    delete: "chicksDistribution.delete",
+    print: "chicksDistribution.print",
+  },
+
+  chicksSalesReturn: {
+    create: "chicksSalesReturn.create",
+    read: "chicksSalesReturn.read",
+    update: "chicksSalesReturn.update",
+    delete: "chicksSalesReturn.delete",
+    print: "chicksSalesReturn.print",
+    approved: "chicksSalesReturn.approved",
+  },
+  //chicks report
+  chicksComLedger: {
+    read: "chicksComLedger.read",
+    print: "chicksComLedger.print",
+  },
+  chicksDelLedger: {
+    read: "chicksDelLedger.read",
+    print: "chicksDelLedger.print",
+  },
+  chicksDelClosingBalance: {
+    read: "chicksDelClosingBalance.read",
+    print: "chicksDelClosingBalance.print",
+  },
+  chicksDelTargetReport: {
+    read: "chicksDelTargetReport.read",
+    print: "chicksDelTargetReport.print",
+  },
+  chicksSaleTotalReport: {
+    read: "chicksSaleTotalReport.read",
+    print: "chicksSaleTotalReport.print",
+  },
+  chicksHatchTotalReport: {
+    read: "chicksHatchTotalReport.read",
+    print: "chicksHatchTotalReport.print",
+  },
+
+  // liveBird
+  liveBirdFarmProduction: {
+    create: "liveBirdFarmProduction.create",
+    read: "liveBirdFarmProduction.read",
+    update: "liveBirdFarmProduction.update",
+    delete: "liveBirdFarmProduction.delete",
+    print: "liveBirdFarmProduction.print",
+    approved: "liveBirdFarmProduction.approved",
+    status: "liveBirdFarmProduction.status",
+    all: "liveBirdFarmProduction.all",
+    live: "liveBirdFarmProduction.live",
+    cull: "liveBirdFarmProduction.cull",
+  },
+  liveBirdStock: {
+    read: "liveBirdStock.read",
+    print: "liveBirdStock.print",
+    all: "liveBirdStock.all",
+    live: "liveBirdStock.live",
+    cull: "liveBirdStock.cull",
+  },
+  liveBirdLedger: {
+    read: "liveBirdLedger.read",
+    print: "liveBirdLedger.print",
+    all: "liveBirdLedger.all",
+    live: "liveBirdLedger.live",
+    cull: "liveBirdLedger.cull",
+  },
+  lbTransfer: {
+    create: "lbTransfer.create",
+    read: "lbTransfer.read",
+    update: "lbTransfer.update",
+    delete: "lbTransfer.delete",
+    print: "lbTransfer.print",
+    approved: "lbTransfer.approved",
+    posChallan: "lbTransfer.posChallan",
+    challan: "lbTransfer.challan",
+    all: "lbTransfer.all",
+    live: "lbTransfer.live",
+    cull: "lbTransfer.cull",
+  },
+
+  lbReceive: {
+    create: "lbReceive.create",
+    read: "lbReceive.read",
+    update: "lbReceive.update",
+    delete: "lbReceive.delete",
+    print: "lbReceive.print",
+    approved: "lbReceive.approved",
+    all: "lbReceive.all",
+    live: "lbReceive.live",
+    cull: "lbReceive.cull",
+  },
+
+  liveBirdOrder: {
+    create: "liveBirdOrder.create",
+    read: "liveBirdOrder.read",
+    update: "liveBirdOrder.update",
+    delete: "liveBirdOrder.delete",
+    print: "liveBirdOrder.print",
+    approved: "liveBirdOrder.approved",
+    invoiceChallanLb: "liveBirdOrder.invoiceChallanLb",
+    invoiceLb: "liveBirdOrder.invoiceLb",
+    challanLb: "liveBirdOrder.challanLb",
+    saleAuthorized: "liveBirdOrder.saleAuthorized",
+    salesDetails: "liveBirdOrder.salesDetails",
+    salesReturns: "liveBirdOrder.salesReturns",
+    lbWeight: "liveBirdOrder.lbWeight",
+    salePrice: "liveBirdOrder.salePrice",
+    all: "liveBirdOrder.all",
+    live: "liveBirdOrder.live",
+    cull: "liveBirdOrder.cull",
+  },
+
+  liveBirdSalesReturn: {
+    create: "liveBirdSalesReturn.create",
+    read: "liveBirdSalesReturn.read",
+    update: "liveBirdSalesReturn.update",
+    delete: "liveBirdSalesReturn.delete",
+    print: "liveBirdSalesReturn.print",
+    approved: "liveBirdSalesReturn.approved",
+    all: "liveBirdSalesReturn.all",
+    live: "liveBirdSalesReturn.live",
+    cull: "liveBirdSalesReturn.cull",
+  },
+  //liveBird report
+  liveBirdDelLedger: {
+    read: "liveBirdDelLedger.read",
+    print: "liveBirdDelLedger.print",
+    all: "liveBirdDelLedger.all",
+    live: "liveBirdDelLedger.live",
+    cull: "liveBirdDelLedger.cull",
+  },
+
+  liveBirdDelClosingBalance: {
+    read: "liveBirdDelClosingBalance.read",
+    print: "liveBirdDelClosingBalance.print",
+    all: "liveBirdDelClosingBalance.all",
+    live: "liveBirdDelClosingBalance.live",
+    cull: "liveBirdDelClosingBalance.cull",
+  },
+
+  // liveBirdDelTargetReport: {
+  //   read: "liveBirdDelTargetReport.read",
+  //   print: "liveBirdDelTargetReport.print",
+  // },
+
+  liveBirdSaleTotalReport: {
+    read: "liveBirdSaleTotalReport.read",
+    print: "liveBirdSaleTotalReport.print",
+  },
+
+  liveBirdDepotTotalReport: {
+    read: "liveBirdDepotTotalReport.read",
+    print: "liveBirdDepotTotalReport.print",
+  },
+
+  // fertilizer
+  fertilizerProduction: {
+    create: "fertilizerProduction.create",
+    read: "fertilizerProduction.read",
+    update: "fertilizerProduction.update",
+    delete: "fertilizerProduction.delete",
+    print: "fertilizerProduction.print",
+    approved: "fertilizerProduction.approved",
+    status: "fertilizerProduction.status",
+  },
+  fertilizerStock: {
+    read: "fertilizerStock.read",
+    print: "fertilizerStock.print",
+  },
+  fertilizerTransfer: {
+    create: "fertilizerTransfer.create",
+    read: "fertilizerTransfer.read",
+    update: "fertilizerTransfer.update",
+    delete: "fertilizerTransfer.delete",
+    print: "fertilizerTransfer.print",
+    approved: "fertilizerTransfer.approved",
+    posChallan: "fertilizerTransfer.posChallan",
+    challan: "fertilizerTransfer.challan",
+  },
+  fertilizerReceive: {
+    create: "fertilizerReceive.create",
+    read: "fertilizerReceive.read",
+    update: "fertilizerReceive.update",
+    delete: "fertilizerReceive.delete",
+    print: "fertilizerReceive.print",
+    approved: "fertilizerReceive.approved",
+  },
+  fertilizerStockAdjustment: {
+    create: "fertilizerStockAdjustment.create",
+    read: "fertilizerStockAdjustment.read",
+    update: "fertilizerStockAdjustment.update",
+    delete: "fertilizerStockAdjustment.delete",
+    print: "fertilizerStockAdjustment.print",
+    approved: "fertilizerStockAdjustment.approved",
+  },
+  fertilizerOrder: {
+    create: "fertilizerOrder.create",
+    read: "fertilizerOrder.read",
+    update: "fertilizerOrder.update",
+    delete: "fertilizerOrder.delete",
+    print: "fertilizerOrder.print",
+    approved: "fertilizerOrder.approved",
+    invoiceChallanFz: "fertilizerOrder.invoiceChallanFz",
+    invoiceFz: "fertilizerOrder.invoiceFz",
+    challanFz: "fertilizerOrder.challanFz",
+    saleAuthorized: "fertilizerOrder.saleAuthorized",
+    salesDetails: "fertilizerOrder.salesDetails",
+    salesReturns: "fertilizerOrder.salesReturns",
+  },
+  fertilizerReturn: {
+    create: "fertilizerReturn.create",
+    read: "fertilizerReturn.read",
+    update: "fertilizerReturn.update",
+    delete: "fertilizerReturn.delete",
+    print: "fertilizerReturn.print",
+    approved: "fertilizerReturn.approved",
+  },
+
+  fertilizerDelLedger: {
+    read: "fertilizerDelLedger.read",
+    print: "fertilizerDelLedger.print",
+  },
+
+  fertilizerDelClosingBalance: {
+    read: "fertilizerDelClosingBalance.read",
+    print: "fertilizerDelClosingBalance.print",
+  },
+
+  fertilizerDelTargetReport: {
+    read: "fertilizerDelTargetReport.read",
+    print: "fertilizerDelTargetReport.print",
+  },
+
+  fertilizerSaleTotalReport: {
+    read: "fertilizerSaleTotalReport.read",
+    print: "fertilizerSaleTotalReport.print",
+  },
+
+  fertilizerDepotTotalReport: {
+    read: "fertilizerDepotTotalReport.read",
+    print: "fertilizerDepotTotalReport.print",
+  },
+
+  // wastage
+  wastageFarmProduction: {
+    create: "wastageFarmProduction.create",
+    read: "wastageFarmProduction.read",
+    update: "wastageFarmProduction.update",
+    delete: "wastageFarmProduction.delete",
+    print: "wastageFarmProduction.print",
+    approved: "wastageFarmProduction.approved",
+    status: "wastageFarmProduction.status",
+  },
+  wastageStock: {
+    read: "wastageStock.read",
+    print: "wastageStock.print",
+  },
+  wastageLedger: {
+    read: "wastageLedger.read",
+    print: "wastageLedger.print",
+  },
+  wastageOrder: {
+    create: "wastageOrder.create",
+    read: "wastageOrder.read",
+    update: "wastageOrder.update",
+    delete: "wastageOrder.delete",
+    print: "wastageOrder.print",
+    approved: "wastageOrder.approved",
+    invoiceChallanWs: "wastageOrder.invoiceChallanWs",
+    invoiceWs: "wastageOrder.invoiceWs",
+    challanWs: "wastageOrder.challanWs",
+    saleAuthorized: "wastageOrder.saleAuthorized",
+    salesDetails: "wastageOrder.salesDetails",
+    salesReturns: "wastageOrder.salesReturns",
+    wsWeight: "wastageOrder.wsWeight",
+    salePrice: "wastageOrder.salePrice",
+  },
+  //wastage report
+  wastageDelLedger: {
+    read: "wastageDelLedger.read",
+    print: "wastageDelLedger.print",
+  },
+
+  wastageDelClosingBalance: {
+    read: "wastageDelClosingBalance.read",
+    print: "wastageDelClosingBalance.print",
+  },
+
+  // wastageDelTargetReport: {
+  //   read: "wastageDelTargetReport.read",
+  //   print: "wastageDelTargetReport.print",
+  // },
+
+  wastageSaleTotalReport: {
+    read: "wastageSaleTotalReport.read",
+    print: "wastageSaleTotalReport.print",
+  },
+
+  wastageDepotTotalReport: {
+    read: "wastageDepotTotalReport.read",
+    print: "wastageDepotTotalReport.print",
+  },
+  //
+  empSalesReport: {
+    read: "empSalesReport.read",
+    print: "empSalesReport.print",
+  },
+  allDelSalesReport: {
+    read: "allDelSalesReport.read",
+    print: "allDelSalesReport.print",
+    ctPrice: "allDelSalesReport.ctPrice",
+    sync: "allDelSalesReport.sync",
+  },
+
+  allEggDelSalesReport: {
+    read: "allEggDelSalesReport.read",
+    print: "allEggDelSalesReport.print",
+    sync: "allEggDelSalesReport.sync",
+  },
+
+  allChicksDelSalesReport: {
+    read: "allChicksDelSalesReport.read",
+    print: "allChicksDelSalesReport.print",
+    sync: "allChicksDelSalesReport.sync",
+  },
+
+  allFzDelSalesReport: {
+    read: "allFzDelSalesReport.read",
+    print: "allFzDelSalesReport.print",
+    sync: "allFzDelSalesReport.sync",
+  },
+
+  allLbDelSalesReport: {
+    read: "allLbDelSalesReport.read",
+    print: "allLbDelSalesReport.print",
+    sync: "allLbDelSalesReport.sync",
+  },
+
+  allCbDelSalesReport: {
+    read: "allCbDelSalesReport.read",
+    print: "allCbDelSalesReport.print",
+    sync: "allCbDelSalesReport.sync",
+  },
+
+  allFeedZoneSalesReport: {
+    read: "allFeedZoneSalesReport.read",
+    print: "allFeedZoneSalesReport.print",
+  },
+
+   empZoneSalesReport: {
+    read: "empZoneSalesReport.read",
+    print: "empZoneSalesReport.print",
+  },
+
+  chickReport: {
+    read: "chickReport.read",
+    print: "chickReport.print",
+  },
+  eggReport: {
+    read: "eggReport.read",
+    print: "eggReport.print",
+  },
+  feedReport: {
+    read: "feedReport.read",
+    print: "feedReport.print",
+  },
+  fertilizerReport: {
+    read: "fertilizerReport.read",
+    print: "fertilizerReport.print",
+  },
+  liveBirdReport: {
+    read: "liveBirdReport.read",
+    print: "liveBirdReport.print",
+  },
+
+  wastageReport: {
+    read: "wastageReport.read",
+    print: "wastageReport.print",
+  },
+
+  salesTargetPlans: {
+    read: "salesTargetPlans.read",
+    create: "salesTargetPlans.create",
+    update: "salesTargetPlans.update",
+    delete: "salesTargetPlans.delete",
+    approved: "salesTargetPlans.approved",
+    print: "salesTargetPlans.print",
+  },
+
+  salesTargetPlanReport: {
+    read: "salesTargetPlanReport.read",
+    print: "salesTargetPlanReport.print",
+  },
+
+  //
+  vendorLedger: {
+    read: "vendorLedger.read",
+    print: "vendorLedger.print",
+  },
+
+  vendorClosingBalance: {
+    read: "vendorClosingBalance.read",
+    print: "vendorClosingBalance.print",
+  },
+
+  weightTransactions: {
+    read: "weightTransactions.read",
+    create: "weightTransactions.create",
+    update: "weightTransactions.update",
+    delete: "weightTransactions.delete",
+    print: "weightTransactions.print",
+  },
+
+  transactionsImage: {
+    read: "transactionsImage.read",
+    create: "transactionsImage.create",
+    update: "transactionsImage.update",
+    delete: "transactionsImage.delete",
+    print: "transactionsImage.print",
+  },
+};
+
+export default permissions;

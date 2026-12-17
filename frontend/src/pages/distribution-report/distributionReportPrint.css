@@ -1,0 +1,264 @@
+.report-print-letterhead,
+.report-print-title,
+.report-print-filters,
+#distribution-report-print {
+  display: none;
+}
+@media print {
+  @page distribution-report {
+    size: A4 landscape;
+    margin: 0;
+  }
+  body.printing-distribution-report > *:not(#distribution-report-print) {
+    display: none !important;
+  }
+  body.printing-distribution-report {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  #distribution-report-print {
+    display: block !important;
+    page: distribution-report;
+    font:
+      10px/1.5 Arial,
+      sans-serif;
+    width: 100%;
+    padding: 6mm !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+  }
+  #distribution-report-print * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #777 !important;
+  }
+  #distribution-report-print .report-no-print {
+    display: none !important;
+  }
+  #distribution-report-print .report-print-filters {
+    display: block;
+    padding: 10px;
+    border: 1px solid #aaa;
+    margin: 12px 0;
+  }
+  #distribution-report-print .report-screen-heading {
+    display: none !important;
+  }
+  #distribution-report-print .report-print-letterhead {
+    display: block;
+    margin: 0 0 8px;
+  }
+  #distribution-report-print .report-print-letterhead > div {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+  }
+  #distribution-report-print .report-print-letterhead img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    filter: grayscale(1);
+  }
+  #distribution-report-print .report-print-letterhead h4 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+  #distribution-report-print .report-print-letterhead p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  #distribution-report-print .report-print-letterhead .border-b-2 {
+    border: 0;
+  }
+  #distribution-report-print .report-print-title {
+    display: block;
+    text-align: center;
+    margin: 8px 0;
+  }
+  #distribution-report-print .report-print-title h1 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  #distribution-report-print .report-print-title p {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+  #distribution-report-print .report-chart-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  #distribution-report-print .report-chart-grid > section {
+    grid-column: auto;
+    padding: 10px;
+    margin: 0;
+    border-radius: 0;
+  }
+  #distribution-report-print .report-chart-grid .h-72 {
+    height: 140px;
+    margin-top: 8px;
+  }
+  #distribution-report-print .report-chart-grid p {
+    font-size: 9px;
+  }
+  #distribution-report-print .report-chart-grid h2 {
+    font-size: 12px !important;
+  }
+  #distribution-report-print > .grid-cols-2 {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  #distribution-report-print > .grid-cols-2 > div {
+    padding: 9px;
+    border-radius: 0;
+  }
+  #distribution-report-print > .grid-cols-2 p {
+    margin-top: 0;
+    font-size: 9px;
+  }
+  #distribution-report-print > .grid-cols-2 p:last-child {
+    font-size: 16px;
+    margin-top: 3px;
+  }
+  #distribution-report-print > section:last-child {
+    margin-top: 12px;
+    border-radius: 0;
+  }
+  #distribution-report-print > section:last-child > div:first-child {
+    padding: 8px;
+  }
+
+  #distribution-report-print h1 {
+    font-size: 22px;
+  }
+  #distribution-report-print h2 {
+    font-size: 14px !important;
+  }
+  #distribution-report-print .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #distribution-report-print .grid-cols-2 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #distribution-report-print .xl\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  #distribution-report-print section {
+    break-inside: avoid;
+  }
+  #distribution-report-print section:last-child {
+    break-inside: auto;
+  }
+  #distribution-report-print .h-72 {
+    height: 210px;
+  }
+  #distribution-report-print .overflow-x-auto,
+  #distribution-report-print .overflow-hidden {
+    overflow: visible !important;
+  }
+  #distribution-report-print table {
+    min-width: 0 !important;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 9px;
+  }
+  /* Prioritize descriptive columns; keep quantities compact. */
+  #distribution-report-print th:nth-child(1) {
+    width: 9%;
+  }
+  #distribution-report-print th:nth-child(2) {
+    width: 5%;
+  }
+  #distribution-report-print th:nth-child(3) {
+    width: 20%;
+  }
+  #distribution-report-print th:nth-child(4) {
+    width: 15%;
+  }
+  #distribution-report-print th:nth-child(5) {
+    width: 9%;
+  }
+  #distribution-report-print th:nth-child(6) {
+    width: 20%;
+  }
+  #distribution-report-print th:nth-child(7) {
+    width: 6%;
+  }
+  #distribution-report-print th:nth-child(8) {
+    width: 6%;
+  }
+  #distribution-report-print th:nth-child(9) {
+    width: 4%;
+  }
+  #distribution-report-print th:nth-child(10) {
+    width: 6%;
+  }
+  #distribution-report-print th:nth-child(n + 7):nth-child(-n + 9),
+  #distribution-report-print td:nth-child(n + 7):nth-child(-n + 9) {
+    padding-left: 4px;
+    padding-right: 4px;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  #distribution-report-print thead {
+    display: table-header-group;
+  }
+  #distribution-report-print tr {
+    break-inside: avoid;
+  }
+  #distribution-report-print th,
+  #distribution-report-print td {
+    padding: 6px;
+    border: 1px solid #aaa;
+    overflow-wrap: anywhere;
+    font-size: 9px;
+  }
+  #distribution-report-print td p {
+    font-size: 9px;
+  }
+  #distribution-report-print th:nth-child(2),
+  #distribution-report-print td:nth-child(2) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  #distribution-report-print td:nth-child(2) span {
+    white-space: nowrap;
+    padding: 0;
+    font-size: 9px;
+  }
+
+  #distribution-report-print .report-chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #distribution-report-print .report-chart-grid > section:first-child {
+    grid-column: 1 / -1;
+  }
+  #distribution-report-print .report-chart-grid > section:first-child .h-72 {
+    height: 180px;
+  }
+
+  #distribution-report-print .report-chart-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #distribution-report-print .report-chart-grid > section:nth-child(2) {
+    grid-column: span 1;
+  }
+  #distribution-report-print .report-chart-grid > .report-road-chart {
+    grid-column: span 2;
+  }
+}

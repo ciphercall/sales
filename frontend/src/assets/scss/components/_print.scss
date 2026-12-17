@@ -1,0 +1,28 @@
+@media print {
+  .print-navigation {
+    display: none !important;
+  }
+  .print-report.content-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    transition: none !important;
+  }
+  .print-report .print-report-content {
+    padding: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  .invocie-btn {
+    display: none;
+  }
+  .sidebar-wrapper,
+  .dashcode-app-header,
+  .site-footer,
+  .shadow-deep {
+    @apply hidden;
+  }
+  .content-wrapper {
+    @apply ml-0 w-full;
+  }
+}

@@ -1,0 +1,164 @@
+.settings-enter {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.settings-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+.settings-exit {
+  opacity: 1;
+}
+.settings-exit-active {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+.page-content {
+  @apply px-[15px] pb-24 pt-[15px] md:px-6 md:pb-[37px] md:pt-6;
+}
+
+.page-min-height {
+  min-height: calc(var(--vh, 1vh) * 100 - 132px);
+}
+
+.main-background-glow {
+  background-image:
+    radial-gradient(
+      circle at left top,
+      rgb(34 197 94 / 0.12),
+      transparent 46rem
+    ),
+    radial-gradient(
+      circle at right bottom,
+      rgb(239 68 68 / 0.1),
+      transparent 48rem
+    );
+  background-attachment: fixed;
+}
+
+.dark .main-background-glow {
+  background-image:
+    radial-gradient(
+      circle at left top,
+      rgb(34 197 94 / 0.16),
+      transparent 46rem
+    ),
+    radial-gradient(
+      circle at right bottom,
+      rgb(239 68 68 / 0.14),
+      transparent 48rem
+    );
+}
+
+.dashboard-card-glow {
+  --dashboard-card-glow: 139 92 246;
+  background-color: #fff;
+  background-image:
+    radial-gradient(
+      circle at left center,
+      rgb(34 197 94 / 0.035),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at right center,
+      rgb(var(--dashboard-card-glow) / 0.03),
+      transparent 48%
+    );
+}
+
+.dark .dashboard-card-glow {
+  background-color: rgb(17 24 39);
+  background-image:
+    radial-gradient(
+      circle at left center,
+      rgb(34 197 94 / 0.055),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at right center,
+      rgb(var(--dashboard-card-glow) / 0.045),
+      transparent 52%
+    );
+}
+
+.dashboard-card-glow--chicks {
+  --dashboard-card-glow: 244 63 94;
+}
+.dashboard-card-glow--feed {
+  --dashboard-card-glow: 59 130 246;
+}
+.dashboard-card-glow--live-bird {
+  --dashboard-card-glow: 16 185 129;
+}
+.dashboard-card-glow--egg {
+  --dashboard-card-glow: 245 158 11;
+}
+.dashboard-card-glow--account {
+  --dashboard-card-glow: 139 92 246;
+}
+.header-background-glow {
+  background-image:
+    radial-gradient(
+      circle at left center,
+      rgb(34 197 94 / 0.035),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at right center,
+      rgb(59 130 246 / 0.035),
+      transparent 42%
+    );
+}
+
+.dark .header-background-glow {
+  background-image:
+    radial-gradient(
+      circle at left center,
+      rgb(34 197 94 / 0.065),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at right center,
+      rgb(59 130 246 / 0.07),
+      transparent 44%
+    );
+}
+
+.sidebar-background-glow {
+  background-image:
+    radial-gradient(
+      circle at center top,
+      rgb(34 197 94 / 0.04),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at center bottom,
+      rgb(6 182 212 / 0.035),
+      transparent 44%
+    );
+}
+
+.dark .sidebar-background-glow {
+  background-image:
+    radial-gradient(
+      circle at center top,
+      rgb(34 197 94 / 0.075),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at center bottom,
+      rgb(6 182 212 / 0.065),
+      transparent 46%
+    );
+}
+@media print {
+  .main-background-glow {
+    background: white;
+  }
+}

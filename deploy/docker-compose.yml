@@ -1,0 +1,187 @@
+# =============================================================================
+#  Sales & Accounts — fleet base stack
+#
+#      web (nginx :80 -> 127.0.0.1:${WEB_PORT:-8104})  ── fastcgi /api ──►  api (:9000, php-fpm)
+#                                                                            ├─ queue     (same image, queue:work)
+#                                                                            └─ scheduler (same image, schedule:work)
+#
+#  There is NO database container in this stack. The fleet provides the shared
+#  PostgreSQL (`fleet-postgres`) on the external Docker network `fleet-net`; the
+#  provisioner creates the database/role and injects DB_* into deploy/.env.
+#
+#  Run it exactly like the fleet does (paths relative to this directory):
+#    docker compose -f docker-compose.yml -f docker-compose.fleet.yml \
+#      --env-file .env -p sales up -d
+#
+#  Do not add `name:` here: the fleet passes `-p <projectName>`.
+# =============================================================================
+
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      target: app
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+    image: sales/app:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment: &laravel_env
+      # --- identity -----------------------------------------------------------
+      APP_NAME: ${APP_NAME:-Sales & Accounts}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${APP_URL:-https://sales.ciphercall.dev}
+      FRONTEND_URL: ${FRONTEND_URL:-https://sales.ciphercall.dev}
+      # Required at runtime; the image entrypoint refuses to start without a
+      # usable value (the fleet injects deploy/.env APP_KEY as base64:<32 bytes>).
+      APP_KEY: ${APP_KEY:-}
+      APP_MAINTENANCE_DRIVER: file
+      # --- logging: stdout/stderr only, capped by the json-file driver --------
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: ${LOG_LEVEL:-warning}
+      LOG_DEPRECATIONS_CHANNEL: "null"
+      # --- shared PostgreSQL on fleet-net ------------------------------------
+      DB_CONNECTION: pgsql
+      DB_HOST: ${DB_HOST:-fleet-postgres}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_DATABASE: ${DB_DATABASE:-sales}
+      DB_USERNAME: ${DB_USERNAME:-sales}
+      DB_PASSWORD: ${DB_PASSWORD:-}
+      # --- sessions / cache / queue (file + sync, like production) -----------
+      # The restored schema has no sessions/cache/jobs table, so the database
+      # drivers would fail on every request.
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: ${SESSION_LIFETIME:-120}
+      CACHE_DRIVER: file
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
+      FILESYSTEM_DISK: local
+      # --- API auth -----------------------------------------------------------
+      # Signs the HS256 JWTs; the fleet injects a 64-char hex secret.
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_TTL: ${JWT_TTL:-1440}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://sales.ciphercall.dev}
+      # --- cross-product integrations, muted by default ----------------------
+      HRM_BASE_URL: ${HRM_BASE_URL:-https://hrm.ciphercall.dev}
+      HRM_API_TOKEN: ${HRM_API_TOKEN:-}
+      HRM_TIMEOUT: ${HRM_TIMEOUT:-60}
+      # Daily sector pull (scheduler) + any live HRM call: off for the demo.
+      HRM_SECTOR_SYNC_ENABLED: "false"
+      SCM_BASE_URL: ${SCM_BASE_URL:-https://scm.ciphercall.dev}
+      # Shared secret for /api/integration/*; empty disables the surface (401).
+      SALES_INTEGRATION_TOKEN: ${SALES_INTEGRATION_TOKEN:-}
+      # --- SMS / GPS: nothing leaves the host --------------------------------
+      MRAM_DRY_RUN: "true"
+      EGG_SMS_FETCH_ENABLED: "false"
+      FINDER_API_BASE_URL: ${FINDER_API_BASE_URL:-}
+      FINDER_API_TOKEN: ${FINDER_API_TOKEN:-}
+      # --- mail: written to the container log, never sent --------------------
+      MAIL_MAILER: log
+      MAIL_LOG_CHANNEL: stderr
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-demo@example.invalid}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Sales & Accounts}
+      # --- fleet-owned lifecycle --------------------------------------------
+      # The schema comes from the restored dump; the fleet never migrates here.
+      RUN_MIGRATIONS: "false"
+    volumes:
+      # Uploads (company logos, vouchers, signatures) survive container recreation.
+      - sales-public-images:/var/www/html/public/images
+    expose:
+      - "9000"
+    networks:
+      - fleet-net
+    healthcheck:
+      test: ["CMD-SHELL", "php -r '$$s=@fsockopen(\"127.0.0.1\",9000); exit($$s?0:1);'"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging: &log_caps
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  queue:
+    image: sales/app:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      <<: *laravel_env
+      # Follow QUEUE_CONNECTION (sync in this deployment). The entrypoint keeps
+      # a sync driver idle instead of crash-looping: SyncQueue has no pop().
+      # Switch to `database` only after a `jobs` table exists.
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--timeout=90"]
+    volumes:
+      - sales-public-images:/var/www/html/public/images
+    networks:
+      - fleet-net
+    logging: *log_caps
+
+  scheduler:
+    # Started by default, but every scheduled task is env-gated off:
+    #   accounts:sync-sectors-from-hrm  <- HRM_SECTOR_SYNC_ENABLED=false
+    #   egg:fetch-sms-replies           <- EGG_SMS_FETCH_ENABLED=false
+    # so `schedule:work` only ticks. Flip one of those to true to enable it.
+    image: sales/app:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      <<: *laravel_env
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - sales-public-images:/var/www/html/public/images
+    networks:
+      - fleet-net
+    logging: *log_caps
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      target: web
+      args:
+        GIT_SHA: ${GIT_SHA:-unknown}
+        # Empty = same-origin: the SPA calls /api on its own origin.
+        FE_API_BASE_URL: ${FE_API_BASE_URL:-}
+    image: sales/web:${FLEET_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      # Loopback only: the fleet gatekeeper is the single public listener.
+      - "127.0.0.1:${WEB_PORT:-8104}:80"
+    volumes:
+      - sales-public-images:/var/www/html/public/images:ro
+    networks:
+      - fleet-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging: *log_caps
+
+networks:
+  fleet-net:
+    name: fleet-net
+    external: true
+
+volumes:
+  # Stable name so uploads survive `compose down` and project-name changes.
+  sales-public-images:
+    name: sales-public-images

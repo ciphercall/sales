@@ -1,0 +1,9 @@
+.breadcrumbs {
+  @apply flex items-center space-x-2 text-sm;
+  li {
+    @apply relative flex items-center space-x-2 font-normal capitalize rtl:space-x-reverse;
+    .breadcrumbs-icon {
+      @apply text-lg text-secondary-500 dark:text-slate-500;
+    }
+  }
+}

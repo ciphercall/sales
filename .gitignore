@@ -1,0 +1,67 @@
+# =============================================================================
+#  Sales & Accounts — repository ignores (monorepo root)
+#
+#  Keep this file at the repository root: patterns are anchored where it
+#  matters (e.g. a bare `docker-compose.yml` pattern once hid the deploy file
+#  from a fleet import - see the lesson in deploy/README.md).
+# =============================================================================
+
+# --- VCS / editor ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- dependencies ------------------------------------------------------------
+node_modules/
+/vendor/
+backend/vendor/
+
+# --- environment files (never commit .env; .env.example templates are kept) --
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+frontend/.env.local
+!frontend/.env.example
+deploy/.env
+
+# --- build output ------------------------------------------------------------
+frontend/dist/
+frontend/build/
+/frontend/.vite/
+backend/public/build/
+backend/public/hot/
+backend/bootstrap/cache/*.php
+
+# --- Laravel runtime state ---------------------------------------------------
+# storage/app, storage/framework/{cache,sessions,views,testing} and storage/logs
+# carry their own Laravel .gitignore files (each ignores its contents).
+backend/storage/logs/*.log
+backend/storage/logs/*.log.*
+backend/storage/*.key
+backend/.phpunit.result.cache
+backend/public/storage
+backend/public/images/*
+!backend/public/images/.gitignore
+
+# --- database dumps, logs, archives, temp files ------------------------------
+*.log
+*.dump
+*.sql
+*.bak
+*.tmp
+*.timestamp-*
+/*.zip
+/*.tar.gz
+
+# --- coverage / test caches --------------------------------------------------
+coverage/
+.vitest/
+.pytest_cache/

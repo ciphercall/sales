@@ -1,0 +1,25 @@
+.search-filter-card {
+  --filter-field-border: rgb(168 162 158 / 70%);
+  --filter-field-hover-border: #94a3b8;
+  --filter-field-focus-border: #f59e0b;
+}
+
+.dark .search-filter-card {
+  --filter-field-border: rgb(224 242 254 / 40%);
+  --filter-field-hover-border: rgb(203 213 225 / 70%);
+  --filter-field-focus-border: #fbbf24;
+}
+
+.search-filter-card :is(.form-control, .select__control, .react-select__control) {
+  border-color: var(--filter-field-border) !important;
+  border-radius: 0.5rem !important;
+  background-color: transparent !important;
+}
+
+.search-filter-card :is(.form-control, .select__control, .react-select__control):hover {
+  border-color: var(--filter-field-hover-border) !important;
+}
+
+.search-filter-card :is(.form-control, .select__control, .react-select__control):focus-within {
+  border-color: var(--filter-field-focus-border) !important;
+}

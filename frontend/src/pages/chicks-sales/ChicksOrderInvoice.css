@@ -1,0 +1,524 @@
+.chicks-order-invoice .chicks-invoice-document {
+  background: #fff;
+  color: #1f2937;
+}
+.chicks-order-invoice .chicks-invoice-document th,
+.chicks-order-invoice .chicks-invoice-document td {
+  border-color: #f59e0b;
+}
+.dark .chicks-order-invoice .chicks-invoice-document {
+  background: #111827;
+  color: #e5e7eb;
+}
+.dark .chicks-order-invoice .chicks-invoice-document th,
+.dark .chicks-order-invoice .chicks-invoice-document td {
+  border-color: #713f12;
+}
+.dark .chicks-order-invoice .chicks-invoice-document [class*="bg-gray-"] {
+  background: #1f2937;
+}
+
+.chicks-invoice-toolbar {
+  padding: 20px 24px;
+  border: 1px solid #fde68a;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #fffbeb, #fff);
+}
+.dark .chicks-invoice-toolbar {
+  background: linear-gradient(115deg, #292116, #111827);
+  border-color: #713f12;
+}
+.chicks-order-invoice .chicks-invoice-document {
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #00000008;
+}
+.chicks-order-invoice .chicks-invoice-document th {
+  padding: 12px;
+}
+.chicks-order-invoice .chicks-invoice-document td {
+  padding: 10px;
+}
+.chicks-order-invoice .chicks-invoice-document tbody tr:nth-child(even) {
+  background: #f59e0b08;
+}
+#chicks-print-root {
+  display: none;
+}
+@media (max-width: 640px) {
+  .chicks-invoice-toolbar {
+    padding: 16px;
+  }
+  .chicks-order-invoice .chicks-invoice-document {
+    padding: 12px;
+    overflow-x: auto;
+  }
+}
+.chicks-document-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 38%);
+  gap: 28px;
+  margin-top: 24px;
+  align-items: start;
+}
+.chicks-document-words {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.chicks-document-totals {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.chicks-document-totals th {
+  text-align: left;
+  font-weight: 500;
+}
+.chicks-document-totals td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chicks-document-payable {
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .chicks-document-summary {
+    grid-template-columns: 1fr;
+  }
+}
+.chicks-document-terms {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #d1d5db;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.chicks-document-terms h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.chicks-document-terms ol {
+  list-style: decimal;
+  padding-left: 18px;
+  margin-top: 6px;
+}
+.chicks-document-terms li {
+  padding-left: 3px;
+  margin-top: 3px;
+}
+@media print {
+  @page chicks-order {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm;
+  }
+  @page chicks-receipt {
+    size: auto;
+    margin: 8mm;
+  }
+  body.printing-chicks-document > *:not(#chicks-print-root) {
+    display: none !important;
+  }
+  body.printing-chicks-document {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: white !important;
+  }
+  #chicks-print-root {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+    page: chicks-order;
+    background: #fff !important;
+  }
+  #chicks-print-root,
+  #chicks-print-root * {
+    color: #000 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #chicks-print-root {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  #chicks-print-root img {
+    filter: grayscale(1) !important;
+  }
+  #chicks-print-root .chicks-invoice-document {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+  }
+  #chicks-print-root .no-print {
+    display: none !important;
+  }
+  #chicks-print-root .overflow-x-auto {
+    overflow: visible !important;
+  }
+  #chicks-print-root table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #chicks-print-root th,
+  #chicks-print-root td {
+    padding: 10px 10px;
+    font-size: 11px;
+    line-height: 1.45;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  #chicks-print-root tr {
+    break-inside: avoid;
+  }
+  #chicks-print-root thead {
+    display: table-header-group;
+  }
+  #chicks-print-root th {
+    font-weight: 700;
+  }
+  #chicks-print-root .chicks-document-header {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #000;
+  }
+  #chicks-print-root .chicks-document-header td {
+    border: 0;
+    padding: 0 12px;
+  }
+  #chicks-print-root .chicks-document-header td:first-child {
+    width: 15%;
+    padding-left: 0;
+    vertical-align: middle;
+  }
+  #chicks-print-root .chicks-document-header td:nth-child(2) {
+    width: 47%;
+    text-align: left;
+    border-right: 1px solid #000;
+  }
+  #chicks-print-root .chicks-document-header td:last-child {
+    width: 38%;
+    padding-right: 0;
+  }
+  #chicks-print-root .chicks-document-header img {
+    width: 72px;
+    max-height: 80px;
+    object-fit: contain;
+  }
+  #chicks-print-root .chicks-document-header h2 {
+    font-size: 19px;
+    line-height: 1.2;
+    margin-bottom: 5px;
+  }
+  #chicks-print-root .chicks-document-header p {
+    font-size: 10px;
+    line-height: 1.55;
+  }
+  #chicks-print-root .chicks-document-header .gap-1 {
+    gap: 2px;
+  }
+  #chicks-print-root .chicks-document-header .ml-12 {
+    margin-left: 0;
+  }
+  #chicks-print-root .chicks-document-header svg {
+    width: 100%;
+    max-width: 185px;
+    height: 45px;
+  }
+  #chicks-print-root .chicks-document-title {
+    margin-bottom: 16px;
+  }
+  #chicks-print-root .chicks-document-title > div {
+    padding: 7px 0;
+    border: 0;
+    border-bottom: 1px solid #000;
+  }
+  #chicks-print-root .chicks-document-title h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  #chicks-print-root .chicks-document-parties {
+    margin-bottom: 18px;
+  }
+  #chicks-print-root .chicks-document-parties th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  #chicks-print-root .chicks-document-parties td {
+    text-align: left;
+    font-weight: 400;
+  }
+  #chicks-print-root .chicks-document-items th {
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    text-align: left;
+  }
+  #chicks-print-root .chicks-document-items td {
+    text-align: left;
+  }
+  #chicks-print-root .chicks-document-items th:last-child,
+  #chicks-print-root .chicks-document-items td:last-child {
+    text-align: right;
+  }
+  #chicks-print-root .chicks-document-summary {
+    grid-template-columns: minmax(0, 1fr) 42%;
+    gap: 24px;
+    margin-top: 18px;
+    break-inside: avoid;
+  }
+  #chicks-print-root .chicks-document-words {
+    font-size: 11px;
+  }
+  #chicks-print-root .chicks-document-totals th,
+  #chicks-print-root .chicks-document-totals td {
+    padding: 6px 10px;
+    border: 0;
+    border-bottom: 1px solid #000;
+  }
+  #chicks-print-root .chicks-document-totals td {
+    text-align: right;
+  }
+  #chicks-print-root .chicks-document-payable th,
+  #chicks-print-root .chicks-document-payable td {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  #chicks-print-root .chicks-document-terms {
+    margin-top: 20px;
+    padding-top: 12px;
+    font-size: 10px;
+    line-height: 1.6;
+    break-inside: avoid;
+  }
+  #chicks-print-root .chicks-document-terms h3 {
+    font-size: 12px;
+  }
+  #chicks-print-root .chicks-document-signatures {
+    margin-top: 24px;
+  }
+  #chicks-print-root .chicks-document-note {
+    font-size: 10px;
+    margin-top: 16px;
+  }
+  #chicks-print-root .chicks-document-signatures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 36px;
+    break-inside: avoid;
+  }
+  #chicks-print-root .chicks-document-signatures [class*="min-h-"] {
+    min-height: 65px;
+  }
+  #chicks-print-root .chicks-document-signatures span {
+    width: 85%;
+    font-size: 10px;
+    padding-top: 6px;
+  }
+  #chicks-print-root .chicks-print-copy {
+    padding: 3mm;
+    box-sizing: border-box;
+  }
+  #chicks-print-root.chicks-print-pos {
+    page: chicks-receipt;
+  }
+  #chicks-print-root.chicks-print-pos .chicks-print-copy {
+    padding: 0;
+  }
+  #chicks-print-root .chicks-document-parties th:first-child {
+    width: 30%;
+  }
+  #chicks-print-root .chicks-document-parties td {
+    line-height: 1.65;
+  }
+  #chicks-print-root .chicks-document-items {
+    margin-top: 22px;
+  }
+  #chicks-print-root .chicks-document-items th:first-child {
+    width: 32%;
+  }
+  #chicks-print-root .chicks-document-items th,
+  #chicks-print-root .chicks-document-items td {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  #chicks-print-root .chicks-document-words {
+    padding: 10px 12px;
+    border: 1px solid #000;
+  }
+  #chicks-print-root .chicks-document-summary {
+    margin-top: 24px;
+  }
+  #chicks-print-root .chicks-document-totals {
+    border: 1px solid #000;
+  }
+  #chicks-print-root .chicks-document-signatures span {
+    font-size: 11px;
+  }
+  #chicks-print-root .chicks-print-new-page {
+    break-before: page;
+  }
+  #chicks-print-root .chicks-print-cut {
+    border-top: 1px dashed #000;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+  #chicks-print-root .chicks-print-label {
+    width: max-content;
+    border: 1px solid #000;
+    padding: 3px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 12px auto;
+  }
+}
+
+.chicks-document-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chicks-document-back {
+  display: inline-flex;
+}
+.chicks-document-actions .chicks-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  gap: 8px;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.chicks-back-button {
+  background: #fff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.chicks-back-button:hover {
+  background: #f1f5f9;
+}
+.dark .chicks-back-button {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+.dark .chicks-back-button:hover {
+  background: #334155;
+}
+.chicks-print-button {
+  background: #f59e0b;
+  color: #111827;
+  border: 1px solid #f59e0b;
+  box-shadow: 0 2px 5px #00000012;
+}
+.chicks-print-button:hover {
+  background: #fbbf24;
+}
+.chicks-document-select {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden;
+}
+.chicks-document-select label {
+  padding: 0 10px 0 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+}
+.chicks-document-select select {
+  height: 100%;
+  min-width: 135px;
+  border: 0;
+  border-left: 1px solid #e2e8f0;
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0 28px 0 12px;
+  font-size: 13px;
+  color: #0f172a;
+  cursor: pointer;
+}
+.dark .chicks-document-select {
+  background: #1e293b;
+  border-color: #475569;
+}
+.dark .chicks-document-select label {
+  color: #94a3b8;
+}
+.dark .chicks-document-select select {
+  color: #f1f5f9;
+  border-color: #475569;
+  color-scheme: dark;
+}
+.chicks-document-select:focus-within {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+.chicks-action-button:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .chicks-document-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .chicks-document-select {
+    flex: 1;
+  }
+  .chicks-document-select label {
+    display: none;
+  }
+  .chicks-document-select select {
+    min-width: 110px;
+    width: 100%;
+    border-left: 0;
+  }
+  .chicks-document-actions .chicks-action-button {
+    padding: 0 12px;
+  }
+}
+
+.chicks-document-select select option {
+  background-color: #fff;
+  color: #0f172a;
+  font-weight: 500;
+}
+.dark .chicks-document-select select option {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+.chicks-document-select select option:checked {
+  background-color: #f59e0b;
+  color: #111827;
+}

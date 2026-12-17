@@ -1,0 +1,7 @@
+simulation: suspense-issues
+routing: path
+mocks:
+  - name: transport
+    routeKey: transport
+    origin: 43.224.116.185
+    path: postman/mocks/suspense-issues

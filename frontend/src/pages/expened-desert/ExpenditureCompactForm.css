@@ -1,0 +1,97 @@
+/* Compact create/edit layout; fields and submission handlers are shared. */
+.expenditure-compact-form.expenditure-workspace > form {
+  min-height: 0;
+  height: auto;
+  gap: 10px;
+}
+.expenditure-compact-form .expenditure-compact-summary {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.expenditure-compact-form .expenditure-compact-summary > div {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--voucher-border);
+}
+.expenditure-compact-form .expenditure-compact-summary > div > div:last-child {
+  margin-top: 2px;
+  font-size: 15px;
+}
+.expenditure-compact-form .expenditure-compact-summary > div:last-child {
+  background: #92400e;
+  color: #fff7ed;
+}
+.expenditure-compact-form .expenditure-section-heading {
+  min-height: 34px;
+  padding: 6px 10px;
+}
+.expenditure-compact-form .expenditure-section-heading p {
+  display: none;
+}
+.expenditure-compact-form .expenditure-section-body {
+  padding: 10px;
+}
+.expenditure-compact-form .expenditure-section-body .grid {
+  gap: 10px;
+}
+.expenditure-compact-form
+  .expenditure-workspace-items
+  .expenditure-section-body {
+  max-height: none;
+  overflow: visible;
+}
+.expenditure-compact-form
+  .expenditure-workspace-items
+  .space-y-4
+  > div
+  > .grid {
+  padding: 10px;
+}
+.expenditure-compact-form .expenditure-allocation {
+  padding: 8px 10px !important;
+}
+.expenditure-compact-form .expenditure-allocation[open] > .grid {
+  margin-top: 12px;
+}
+.expenditure-compact-form .expenditure-allocation summary::marker {
+  color: var(--voucher-accent);
+}
+.expenditure-compact-form
+  .expenditure-workspace-review
+  .expenditure-section-body
+  > div {
+  margin-top: 0 !important;
+}
+.expenditure-compact-form .expenditure-workspace-review label > span {
+  display: none;
+}
+.expenditure-compact-form .expenditure-workspace-review textarea {
+  min-height: 66px;
+  padding: 9px;
+}
+.expenditure-compact-form .expenditure-workspace-footer {
+  padding: 8px 12px;
+}
+@media (min-width: 1280px) {
+  .expenditure-compact-form.expenditure-workspace > form {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "banner banner"
+      "summary summary"
+      "voucher party"
+      "items items"
+      "document review"
+      "footer footer";
+  }
+  .expenditure-compact-form .expenditure-compact-summary {
+    grid-area: summary;
+  }
+}
+@media (max-width: 639px) {
+  .expenditure-compact-form .expenditure-compact-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expenditure-compact-form .expenditure-compact-summary > div:last-child {
+    grid-column: 1 / -1;
+  }
+}

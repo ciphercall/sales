@@ -1,0 +1,193 @@
+{
+  "salesPoint": 25,
+  "salesPerson": 4,
+  "bookingId": "CSB25120018",
+  "salesBooking": 18,
+  "bookingDetails": {
+    "id": 18,
+    "cBookingId": "CSB25120018",
+    "dealer": {
+      "id": 235,
+      "tradeName": "Fair Farms (Asra Farm)",
+      "dealerCode": "DLR250220",
+      "contactPerson": "Mahbubur Rahman",
+      "phone": "0",
+      "zoneName": "Zone A"
+    },
+    "category": {
+      "id": null,
+      "name": null,
+      "companyId": null
+    },
+    "subCategory": {
+      "id": null,
+      "subCategoryName": null
+    },
+    "childCategory": {
+      "id": null,
+      "childCategoryName": null
+    },
+    "commission": {
+      "id": null,
+      "commissionNo": null
+    },
+    "bookingPoint": {
+      "id": 25,
+      "name": "Sanabandha Hatchery"
+    },
+    "cPrice": {
+      "id": null
+    },
+    "cZone": {
+      "id": 2,
+      "zoneName": "Cumilla Zone"
+    },
+    "employee": {
+      "id": 4,
+      "employeeId": 4,
+      "employeeName": "Ananda Kumar Shaha (emp-103)"
+    },
+    "bookingType": "Sale",
+    "isBookingMoney": "false",
+    "isMultiDelivery": "false",
+    "deliveryDetails": null,
+    "discount": "12.00",
+    "discountType": "Flat Discount",
+    "advanceAmount": null,
+    "totalAmount": "1150.00",
+    "bookingDate": "2025-12-27",
+    "invoiceDate": "2025-12-27",
+    "note": null,
+    "crBy": "Super Admin",
+    "appBy": "Super Admin",
+    "status": "approved",
+    "chicks_bookings": [
+      {
+        "id": 21,
+        "chicksBooking": {
+          "id": 18,
+          "cBookingId": "CSB25120018"
+        },
+        "product": {
+          "id": 65,
+          "productName": "Broiler Ep (A-Grade)",
+          "sizeOrWeight": "40.00",
+          "shortName": "Broiler Ep (A-Grade)",
+          "batchNo": "0064"
+        },
+        "cdPrice": {
+          "id": null
+        },
+        "unit": {
+          "id": null,
+          "name": null
+        },
+        "settingId": [],
+        "flockId": [],
+        "bQty": "12.00",
+        "salePrice": "56.00",
+        "mrp": "51.00",
+        "note": null
+      },
+      {
+        "id": 22,
+        "chicksBooking": {
+          "id": 18,
+          "cBookingId": "CSB25120018"
+        },
+        "product": {
+          "id": 66,
+          "productName": "Broiler Ep (B-Grade)",
+          "sizeOrWeight": "40.00",
+          "shortName": "Broiler Ep (B-Grade)",
+          "batchNo": "0066"
+        },
+        "cdPrice": {
+          "id": null
+        },
+        "unit": {
+          "id": null,
+          "name": null
+        },
+        "settingId": [],
+        "flockId": [],
+        "bQty": "14.00",
+        "salePrice": "35.00",
+        "mrp": "40.00",
+        "note": null
+      }
+    ]
+  }
+}
+
+
+chicks_details: [
+{
+id: 9720,
+chicks: {
+id: 3624,
+chicksId: "CSO25123624",
+},
+product: {
+id: 65,
+productName: "Broiler Ep (A-Grade)",
+sizeOrWeight: "40.00",
+shortName: "Broiler Ep (A-Grade)",
+},
+category: {
+id: 4,
+name: "Chicks",
+companyId: 3,
+},
+subCategory: {
+id: 20,
+subCategoryName: "Broiler",
+},
+childCategory: {
+id: null,
+childCategoryName: null,
+},
+invoiceName: "Broiler Ep (A-Grade)",
+boxQty: 41.68,
+saleQty: "1667.00",
+dQty: "1667.00",
+zonePrice: "56",
+salePrice: "51",
+batchNo: "25-60-B-119",
+note: null,
+},
+{
+id: 9721,
+chicks: {
+id: 3624,
+chicksId: "CSO25123624",
+},
+product: {
+id: 65,
+productName: "Broiler Ep (A-Grade)",
+sizeOrWeight: "40.00",
+shortName: "Broiler Ep (A-Grade)",
+},
+category: {
+id: 4,
+name: "Chicks",
+companyId: 3,
+},
+subCategory: {
+id: 20,
+subCategoryName: "Broiler",
+},
+childCategory: {
+id: null,
+childCategoryName: null,
+},
+invoiceName: "Broiler Ep (A-Grade)",
+boxQty: 111.1,
+saleQty: "4444.00",
+dQty: "4444.00",
+zonePrice: "56",
+salePrice: "51",
+batchNo: "25-60-C-123",
+note: null,
+},
+],

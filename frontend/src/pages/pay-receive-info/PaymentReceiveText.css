@@ -1,0 +1,35 @@
+:is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal) {
+  --payment-text: #1e293b;
+  --payment-secondary-text: #475569;
+  --payment-heading-text: #0f172a;
+  color: var(--payment-text);
+}
+.dark :is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal) {
+  --payment-text: #f1f5f9;
+  --payment-secondary-text: #cbd5e1;
+  --payment-heading-text: #f8fafc;
+}
+:is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal)
+  :is(.form-label, dt, .text-slate-400, .text-slate-500, .text-slate-600, .text-gray-400, .text-gray-500, .text-gray-600) {
+  color: var(--payment-secondary-text);
+}
+:is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal)
+  :is(dd, .form-control, .select__single-value, .text-slate-300, .text-slate-700, .text-slate-800, .text-gray-300, .text-gray-700, .text-gray-800) {
+  color: var(--payment-text);
+}
+:is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal)
+  :is(.global-view-print h3, .card-title:not(.payment-receive-form-title)) {
+  color: var(--payment-heading-text);
+}
+:is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal)
+  :is(.select__placeholder, input::placeholder, textarea::placeholder) {
+  color: var(--payment-secondary-text);
+  opacity: 1;
+}
+@media print {
+  :is(.payment-receive-page, .payment-receive-form-workspace, .payment-receive-glow-modal) {
+    --payment-text: #111;
+    --payment-secondary-text: #333;
+    --payment-heading-text: #111;
+  }
+}

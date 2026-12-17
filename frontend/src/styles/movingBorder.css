@@ -1,0 +1,120 @@
+@property --moving-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes moving-border-spin {
+  from {
+    --moving-border-angle: 0deg;
+  }
+
+  to {
+    --moving-border-angle: 360deg;
+  }
+}
+
+.hover\:moving-border {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Only the border area will be visible */
+.hover\:moving-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+
+  background: conic-gradient(
+    from var(--moving-border-angle),
+    transparent 0deg,
+    #06b6d4 70deg,
+    #3b82f6 150deg,
+    #a855f7 230deg,
+    #ec4899 300deg,
+    transparent 360deg
+  );
+
+  /* Hide the center; show only border */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+
+  transition: opacity 300ms ease;
+}
+
+.hover\:moving-border:hover::before {
+  opacity: 1;
+  animation: moving-border-spin 6s linear infinite;
+}
+
+/* Always-on running highlight for Index-page filter panels. The panel's
+   existing border remains visible; this only animates over the border area. */
+.running-filter-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.running-filter-border::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(
+      circle,
+      #ec4899 0%,
+      #be185d 38%,
+      rgb(131 24 67 / 30%) 62%,
+      transparent 72%
+    )
+    no-repeat;
+  background-position: left -40px top -40px;
+  background-size: 80px 80px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: running-filter-border-path 15s linear infinite;
+}
+
+@keyframes running-filter-border-path {
+  0%,
+  100% {
+    background-position: left -40px top -40px;
+  }
+
+  25% {
+    background-position: right -40px top -40px;
+  }
+
+  50% {
+    background-position: right -40px bottom -40px;
+  }
+
+  75% {
+    background-position: left -40px bottom -40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-filter-border::before {
+    animation: none;
+  }
+}

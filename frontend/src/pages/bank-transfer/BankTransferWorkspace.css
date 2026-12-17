@@ -1,0 +1,45 @@
+/* Small visual refinements; preserve the original form and history layout. */
+.bank-transfer-refinement > .card,
+.bank-transfer-refinement .card {
+  border: 1px solid #a162074d;
+  background-image: none !important;
+}
+.bank-transfer-refinement .card > header {
+  background: #713f12 !important;
+  border-color: #a1620770;
+}
+.bank-transfer-refinement .card > header .card-title {
+  border-left-color: #fbbf24 !important;
+}
+.bank-transfer-refinement .form-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.bank-transfer-refinement .form-control {
+  min-height: 42px;
+  font-size: 13px;
+}
+.bank-transfer-refinement .card .form-control:focus {
+  border-color: #d97706 !important;
+  outline-color: #d97706 !important;
+}
+.bank-transfer-refinement .fromGroup { margin-bottom: 8px; }
+.bank-transfer-refinement .p-datatable { overflow-x: auto; border-radius: 7px; }
+.bank-transfer-refinement .p-datatable table { width: 100%; font-size: 13px; }
+.bank-transfer-refinement .p-datatable .p-datatable-thead > tr > th {
+  background: #713f12;
+  color: #fff7ed;
+  border: 1px solid #996125;
+  padding: 10px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bank-transfer-refinement .p-datatable .p-datatable-tbody > tr > td { padding: 11px 9px; }
+.bank-transfer-refinement .p-datatable .p-datatable-tbody > tr > td:nth-child(9) { text-align: right; }
+.bank-transfer-refinement .p-datatable .p-datatable-emptymessage > td { text-align: center; padding: 22px 12px; color: #94a3b8; }
+.bank-transfer-refinement form > .flex > div:last-child { border-color: #a1620760; box-shadow: none; }
+@media (max-width: 767px) {
+  .bank-transfer-refinement .bank-transfer-fields > .flex { flex-wrap: wrap; gap: 12px; }
+  .bank-transfer-refinement .bank-transfer-fields > .flex > .flex-1 { flex-basis: 220px; }
+}

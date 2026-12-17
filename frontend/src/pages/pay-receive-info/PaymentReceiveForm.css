@@ -1,0 +1,121 @@
+.payment-receive-form-workspace .card {
+  border: 1px solid #a1620755;
+  border-radius: 12px;
+}
+.payment-receive-form-workspace .card > header {
+  background: #713f12;
+  border-color: #a1620770;
+  border-radius: 12px 12px 0 0;
+}
+.payment-receive-form-workspace .payment-receive-form-title {
+  color: #fff7ed;
+  border-left: 4px solid #fbbf24;
+  padding-left: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.payment-receive-form-workspace .payment-receive-back {
+  border: 1px solid #64748b70;
+  color: #475569;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+.dark .payment-receive-form-workspace .payment-receive-back {
+  color: #e2e8f0;
+}
+.payment-receive-form-workspace .form-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.payment-receive-form-workspace .form-control {
+  min-height: 42px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.payment-receive-form-workspace .form-control:focus {
+  border-color: #d97706;
+  outline-color: #d97706;
+}
+.payment-receive-form-workspace .form-control:disabled {
+  border-color: #a1620750;
+  background: #a1620710;
+}
+.payment-receive-form-workspace .fromGroup {
+  min-width: 0;
+  margin-bottom: 0;
+}
+.payment-receive-form-workspace .select__control {
+  min-height: 42px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.payment-receive-form-workspace .select__control--is-focused {
+  border-color: #d97706;
+  box-shadow: 0 0 0 1px #d97706;
+}
+.payment-receive-form-workspace .select__menu {
+  z-index: 60;
+}
+.payment-receive-form-workspace .payment-receive-form-action {
+  background: #b45309;
+  color: #fff7ed;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.payment-receive-form-workspace .payment-receive-form-action:hover {
+  background: #92400e;
+}
+.payment-receive-form-workspace .payment-receive-form-action:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+.payment-receive-form-workspace .payment-receive-field-panel {
+  border: 1px solid #a1620755;
+  border-radius: 10px;
+  padding: 20px;
+}
+.payment-receive-form-workspace .p-datatable {
+  overflow-x: auto;
+  border-radius: 7px;
+}
+.payment-receive-form-workspace .p-datatable table {
+  width: 100%;
+  font-size: 13px;
+}
+.payment-receive-form-workspace .p-datatable .p-datatable-thead > tr > th {
+  background: #713f12;
+  color: #fff7ed;
+  padding: 10px;
+  border: 1px solid #996125;
+  font-size: 12px;
+  font-weight: 600;
+}
+.payment-receive-form-workspace .p-datatable .p-datatable-tbody > tr > td {
+  padding: 10px;
+}
+.payment-receive-form-workspace .p-datatable .p-datatable-emptymessage > td {
+  padding: 22px 12px;
+  text-align: center;
+  color: #94a3b8;
+}
+.payment-receive-form-workspace .card-body > .flex > div:last-child {
+  border-color: #a1620755;
+  box-shadow: none;
+}
+.payment-receive-form-workspace ol {
+  height: auto;
+  max-height: 560px;
+}
+@media (max-width: 767px) {
+  .payment-receive-form-workspace .payment-receive-voucher-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .payment-receive-form-workspace .payment-receive-voucher-grid {
+    grid-template-columns: 1fr;
+  }
+}

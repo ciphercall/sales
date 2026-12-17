@@ -1,0 +1,153 @@
+:is(.expenditure-page, .expenditure-form-appearance, .expenditure-glow-modal) {
+  --expenditure-text: #1e293b;
+  --expenditure-secondary-text: #475569;
+  --expenditure-heading-text: #0f172a;
+  color: var(--expenditure-text);
+}
+.dark
+  :is(
+    .expenditure-page,
+    .expenditure-form-appearance,
+    .expenditure-glow-modal
+  ) {
+  --expenditure-text: #f1f5f9;
+  --expenditure-secondary-text: #cbd5e1;
+  --expenditure-heading-text: #f8fafc;
+}
+:is(.expenditure-page, .expenditure-form-appearance, .expenditure-glow-modal)
+  :is(
+    .form-label,
+    dt,
+    .text-slate-400,
+    .text-slate-500,
+    .text-slate-600,
+    .text-gray-400,
+    .text-gray-500,
+    .text-gray-600
+  ) {
+  color: var(--expenditure-secondary-text);
+}
+:is(.expenditure-page, .expenditure-form-appearance, .expenditure-glow-modal)
+  :is(
+    dd,
+    .form-control,
+    .select__single-value,
+    .text-slate-300,
+    .text-slate-700,
+    .text-slate-800,
+    .text-gray-300,
+    .text-gray-700,
+    .text-gray-800
+  ) {
+  color: var(--expenditure-text);
+}
+:is(.expenditure-page, .expenditure-form-appearance, .expenditure-glow-modal)
+  :is(.global-view-print h3, .card-title:not(.expenditure-workspace-banner)) {
+  color: var(--expenditure-heading-text);
+}
+:is(.expenditure-page, .expenditure-form-appearance, .expenditure-glow-modal)
+  :is(.select__placeholder, input::placeholder, textarea::placeholder) {
+  color: var(--expenditure-secondary-text);
+  opacity: 1;
+}
+@media print {
+  :is(
+    .expenditure-page,
+    .expenditure-form-appearance,
+    .expenditure-glow-modal
+  ) {
+    --expenditure-text: #111;
+    --expenditure-secondary-text: #333;
+    --expenditure-heading-text: #111;
+  }
+}
+
+.expenditure-form-appearance {
+  --expenditure-glow-rgb: 245, 158, 11;
+}
+.expenditure-glow-modal {
+  --expenditure-glow-rgb: 20, 184, 166;
+}
+.expenditure-form-appearance .expenditure-section,
+.expenditure-glow-modal {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(var(--expenditure-glow-rgb), 0.1),
+    transparent 70%
+  );
+}
+.expenditure-glow-modal .global-view-print section,
+.expenditure-glow-modal .global-view-print > .rounded-xl,
+.expenditure-glow-modal form > .rounded-xl,
+.expenditure-glow-modal fieldset,
+.expenditure-form-appearance .expenditure-section-body {
+  background-image: radial-gradient(
+    ellipse at center,
+    rgba(var(--expenditure-glow-rgb), 0.055),
+    transparent 75%
+  );
+}
+.expenditure-form-appearance .expenditure-section,
+.expenditure-glow-modal {
+  box-shadow:
+    0 0 0 1px rgba(var(--expenditure-glow-rgb), 0.16),
+    0 0 24px rgba(var(--expenditure-glow-rgb), 0.12),
+    0 12px 32px rgba(15, 23, 42, 0.12);
+}
+.expenditure-form-appearance .expenditure-section-body,
+.expenditure-glow-modal .global-view-print section,
+.expenditure-glow-modal .global-view-print > .rounded-xl,
+.expenditure-glow-modal form > .rounded-xl,
+.expenditure-glow-modal fieldset {
+  box-shadow:
+    inset 0 0 18px rgba(var(--expenditure-glow-rgb), 0.035),
+    0 0 12px rgba(var(--expenditure-glow-rgb), 0.07);
+}
+.expenditure-form-appearance .form-control:focus,
+.expenditure-form-appearance .select__control--is-focused {
+  box-shadow:
+    0 0 0 2px rgba(var(--expenditure-glow-rgb), 0.16),
+    0 0 15px rgba(var(--expenditure-glow-rgb), 0.18);
+}
+.expenditure-form-appearance .expenditure-form-action,
+.expenditure-glow-modal button[type="submit"],
+.expenditure-glow-modal button[aria-label="Print details"] {
+  box-shadow: 0 0 14px rgba(var(--expenditure-glow-rgb), 0.2);
+}
+.expenditure-form-appearance .expenditure-form-action:hover,
+.expenditure-glow-modal button[type="submit"]:not(:disabled):hover,
+.expenditure-glow-modal button[aria-label="Print details"]:hover {
+  box-shadow: 0 0 20px rgba(var(--expenditure-glow-rgb), 0.3);
+}
+.expenditure-glow-modal label:has(input[type="radio"]:checked) {
+  box-shadow:
+    0 0 0 1px rgba(var(--expenditure-glow-rgb), 0.18),
+    0 0 14px rgba(var(--expenditure-glow-rgb), 0.18);
+}
+@media print {
+  .expenditure-form-appearance *,
+  .expenditure-glow-modal,
+  .expenditure-glow-modal * {
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+}
+
+.expenditure-form-appearance label {
+  color: var(--expenditure-secondary-text);
+}
+.expenditure-form-appearance input:not([type="radio"]):not([type="checkbox"]),
+.expenditure-form-appearance select,
+.expenditure-form-appearance textarea {
+  color: var(--expenditure-text);
+}
+.expenditure-form-appearance input:focus,
+.expenditure-form-appearance select:focus,
+.expenditure-form-appearance textarea:focus {
+  box-shadow:
+    0 0 0 2px rgba(var(--expenditure-glow-rgb), 0.16),
+    0 0 15px rgba(var(--expenditure-glow-rgb), 0.15);
+}
+.expenditure-form-appearance button[type="submit"] {
+  box-shadow: 0 0 14px rgba(var(--expenditure-glow-rgb), 0.2);
+}

@@ -1,0 +1,26 @@
+{
+    "voucherNo": "PRI25106877", //ok
+    "recType": 1, //ok
+    "receiverId": 606, //ok
+    "companyId": 7, //ok
+    "chartOfHeadId": 1,
+    "recDate": "2025-10-01", //ok
+    "invoiceType": 1, //ok
+    "paymentFor": 2, //ok
+    "paymentType": 67, //ok
+    "checkNo": "12122", //ok
+    "checkDate": "2025-10-02", //ok
+    "ref": "121212", //ok
+    "amount": 1221, //ok
+    "trxId": "", //ok
+    "note": "sdsd", //ok
+    "receiverName": "Khaja Poultry Feed Center (Lohagora, Chattogram) (DLR250606)", //ok
+    "invoiceTypeName": "With Voucher", //ok
+    "paymentForName": "Chicks", //ok
+    "paymentModeName": "Check", //ok
+    "paymentTypeName": "Cumilla Hatchery (Cash)" //ok
+    "paymentMode": 6, //ok
+    "totalAmount": 1221,
+    "sale_order": [],
+    "receiverTypeName": "Dealer",
+}

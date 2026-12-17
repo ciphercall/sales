@@ -1,0 +1,9 @@
+version: 1
+name: suspense-issues
+slug: suspense-issues
+protocol: http
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

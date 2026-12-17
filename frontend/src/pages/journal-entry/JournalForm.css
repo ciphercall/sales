@@ -1,0 +1,171 @@
+.journal-form .journal-voucher-fields {
+  padding: 12px;
+  border: 1px solid #a1620755;
+  border-radius: 10px;
+}
+.journal-form .journal-voucher-fields textarea {
+  height: 42px;
+  min-height: 42px;
+}
+.journal-form input:not([type="checkbox"]),
+.journal-form select {
+  min-height: 38px;
+  font-size: 13px;
+  color: var(--payment-text);
+}
+.journal-form table {
+  font-size: 13px;
+}
+.journal-form th {
+  background: #713f12;
+  color: #fff7ed;
+  padding: 9px 6px;
+  border-color: #996125;
+}
+.journal-form td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.journal-form .journal-entry-select__control {
+  min-height: 38px;
+  font-size: 13px;
+}
+.journal-form .journal-entry-select__control--is-focused {
+  border-color: #d97706;
+  box-shadow: 0 0 0 2px #f59e0b30;
+}
+.dark .journal-entry-select__control {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+.dark .journal-form input:not([type="checkbox"]),
+.dark .journal-form select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+.dark .journal-entry-select__single-value,
+.dark .journal-entry-select__input-container {
+  color: #f1f5f9;
+}
+.dark .journal-entry-select__placeholder,
+.dark .journal-entry-select__indicator {
+  color: #cbd5e1;
+}
+.dark .journal-entry-select__menu,
+.dark .journal-entry-select__menu-list {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+.dark .journal-entry-select__option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+.dark .journal-entry-select__option--is-focused {
+  background: #334155;
+  color: #fff;
+}
+.dark .journal-entry-select__option--is-selected {
+  background: #92400e;
+  color: #fff;
+}
+.dark .journal-entry-select__option--is-disabled {
+  color: #94a3b8;
+}
+
+/* Align native inputs and searchable selects without altering their values. */
+.journal-form input:not([type="checkbox"]),
+.journal-form select,
+.journal-form .journal-entry-select__control {
+  min-height: 40px;
+  height: 40px;
+  border-radius: 7px;
+}
+.journal-form .journal-entry-select__input,
+.journal-form .journal-entry-select__input input {
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+.journal-form .journal-entry-select__input-container {
+  margin: 0;
+  padding: 0;
+}
+.journal-form .journal-entry-select__value-container {
+  padding: 2px 9px;
+}
+.journal-form .journal-entry-select__indicator {
+  padding: 6px;
+}
+.journal-form .journal-entry-select__single-value {
+  white-space: normal;
+  line-height: 16px;
+  max-height: 32px;
+  font-size: 12px;
+}
+.journal-form .journal-entry-select__placeholder {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.journal-update-form .journal-update-table {
+  width: 100%;
+  min-width: 1500px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.journal-update-form .journal-update-table tbody td {
+  padding: 10px 8px 12px;
+  vertical-align: top;
+}
+.journal-update-form .journal-update-table tbody td:nth-child(1),
+.journal-update-form .journal-update-table tbody td:nth-child(2) {
+  background: rgb(245 158 11 / 5%);
+}
+.journal-update-form .journal-update-table tbody td:nth-child(4),
+.journal-update-form .journal-update-table tbody td:nth-child(5) {
+  background: rgb(20 184 166 / 5%);
+}
+.journal-update-form .journal-update-table tbody td:nth-child(3) input {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border-color: #a1620770;
+  background: rgb(245 158 11 / 7%);
+}
+.journal-field-caption {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--payment-secondary-text);
+}
+.journal-update-footer {
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid #a1620755;
+  border-radius: 9px;
+}
+.journal-summary-amount {
+  display: block;
+  color: #b45309;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.dark .journal-summary-amount {
+  color: #fcd34d;
+}
+.journal-update-form .journal-voucher-fields {
+  padding: 10px 12px;
+  gap: 10px;
+}
+.journal-update-form .journal-voucher-fields textarea {
+  height: 40px;
+  min-height: 40px;
+}
+.payment-receive-form-workspace:has(.journal-update-form) .card > header {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}

@@ -1,0 +1,56 @@
+purpose:
+  stands_in_for: Synthetic Accounts API responses for the two transaction pages.
+  unblocks: Verify Company/Sector/Employee lookup, multipart save, linked searches, and rendering without writing to a live backend.
+assumptions:
+  - id: accounts-entity-contract
+    status: unknown
+    claim: The live transaction backend accepts company_id, sector_id and employee_id and returns company, sector and employee relations for both modules.
+    reason: This migration is explicitly requested by the user. Lookup field names come from the existing Accounts services, but no transaction backend source or authenticated live response was inspected.
+    verification: On 2026-10-29, 76 tests passed, including real HTTP service calls through the local simulation, form create/update and View/Print rendering checks. This verifies the frontend against synthetic fixtures, not the live backend contract.
+    source:
+      - src/services/SettlementService.js
+      - src/services/SuspenseIssueService.js
+      - src/services/SuspenseIssueService.test.js
+      - postman/mocks/suspense-issues/default.js
+    updated_at: 2026-10-29
+  - id: employee-ledger-sync
+    status: unknown
+    claim: The existing sync-driver-helper-ledgers backend route can create a ledger for any selected employee.
+    reason: No general employee sync route was found in the project; the existing server URL was retained while the UI and request identity were renamed. The local fixture deliberately does not implement ledger creation.
+    verification: Employee ledger lookup uses sales-employees-flat in the HTTP suite. Ledger creation and department-specific live behavior were not exercised.
+    source:
+      - src/services/SuspenseIssueService.js
+      - src/pages/suspense-issues/useIssuePayment.js
+    updated_at: 2026-10-29
+  - id: issue-create-edit-payload
+    status: supported
+    claim: The Create/Edit client emits exactly the ten fields supplied by the user, with sales_employee_id, requested_amount and payment_head_id replacing its internal aliases.
+    reason: The user supplied a backend form-data example. An explicit payload whitelist is used by both submit paths; tests compare the complete objects and the simulation rejects legacy names on Create/Edit.
+    verification: On 2026-10-29, all 78 tests passed. HTTP checks accepted canonical multipart create/update requests and returned 422 for the old fields. Form tests verified the new Note/Payment Reference/Purpose fields and Edit prefill/reset. This establishes client behavior against a synthetic contract, not live backend acceptance. It supersedes the earlier employee_id save assumption for Suspense Issue Create/Edit only.
+    source:
+      - src/pages/suspense-issues/issueHelpers.js
+      - src/pages/suspense-issues/form.test.jsx
+      - src/pages/suspense-issues/payload.test.js
+      - src/services/SuspenseIssueService.test.js
+      - postman/mocks/suspense-issues/default.js
+    updated_at: 2026-10-29
+fingerprints:
+  - id: main-merge-verification
+    date: 2026-11-02
+    commit: a828ed4b
+    cli: 1.80.0
+  - id: accounts-entity-migration
+    date: 2026-10-29
+    commit: 52c15fe47de8b4d824383b45436439e76189a9ba
+    cli: 1.80.0
+# The verification used an uncommitted working tree. Historical evidence remains in suspense-issues.context.md.
+
+# Payment Head correction (2026-10-29): both module services use get-bank-list,
+# not acc-ledger-name or payment-head-options. Selected ID maps to payment_head_id.
+# Local simulation and full client suite: 79 tests passed. Live backend not checked.
+# 2026-11-02: after merging main, retained the local get-bank-list payment
+# head lookup and employee ledger method names when resolving the service conflict.
+# Full suite with SUSPENSE_ISSUES_SIM_URL: 248 tests passed. Simulation request
+# events confirmed lookup/list/create/update/delete calls, legacy-payload 422
+# rejection and a simulated 503. This verifies the client against the existing
+# synthetic fixture only; live backend acceptance and ledger sync remain unverified.

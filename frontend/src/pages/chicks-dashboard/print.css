@@ -1,0 +1,103 @@
+.chicks-print-document {
+  color-scheme: light;
+  color: #1f2937;
+  background: white;
+}
+
+.chicks-print-document * {
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.chicks-print-document [class*="text-gray-"] {
+  color: #374151 !important;
+}
+.chicks-print-document [class*="dark:bg-"] {
+  background-color: white !important;
+}
+.chicks-print-document [class*="dark:border-"] {
+  border-color: #e5e7eb !important;
+}
+.chicks-print-document [class*="overflow-"] {
+  overflow: visible !important;
+}
+.chicks-print-document .truncate {
+  white-space: normal;
+  overflow: visible;
+}
+.chicks-print-document table {
+  width: 100%;
+  min-width: 0;
+}
+
+@media print {
+  .chicks-print-document {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .chicks-print-document [data-print-tab="inactive"] {
+    display: none !important;
+  }
+  .chicks-print-document canvas {
+    max-width: 100% !important;
+  }
+  .chicks-print-document thead {
+    display: table-header-group;
+  }
+  .chicks-print-document tfoot {
+    display: table-row-group;
+  }
+  .chicks-print-document tr {
+    break-inside: avoid;
+  }
+  .chicks-print-document h3 {
+    break-after: avoid;
+  }
+  .chicks-print-section:has(canvas) {
+    break-inside: avoid;
+  }
+}
+.dark .chicks-print-select__control,
+.dark .chicks-print-select__menu {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+  color: #f1f5f9 !important;
+}
+.dark .chicks-print-select__input-container,
+.dark .chicks-print-select__single-value,
+.dark .chicks-print-select__multi-value__label {
+  color: #f1f5f9 !important;
+}
+.dark .chicks-print-select__placeholder,
+.dark .chicks-print-select__indicator {
+  color: #94a3b8 !important;
+}
+.dark .chicks-print-select__multi-value {
+  background-color: #334155 !important;
+}
+.dark .chicks-print-select__multi-value__remove {
+  color: #cbd5e1 !important;
+}
+.dark .chicks-print-select__multi-value__remove:hover {
+  background-color: #9f1239 !important;
+  color: #fff !important;
+}
+.dark .chicks-print-select__option {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+.dark .chicks-print-select__option--is-focused {
+  background-color: #334155 !important;
+}
+.dark .chicks-print-select__option--is-selected {
+  background-color: #0f766e !important;
+}
+.dark .chicks-print-select__control--is-focused {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 1px #14b8a6 !important;
+}
