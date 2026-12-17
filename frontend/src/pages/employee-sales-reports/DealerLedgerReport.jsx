@@ -892,7 +892,7 @@ const DEFAULT_EMPLOYEES = [
       },
       {
         dealerId: 710,
-        dealerName: "Shahid Poultry (Dhamrai,Dhaka )",
+        dealerName: "Demo Poultry (Demo City)",
         zoneId: 2,
         types: {
           feed: { sale: 0, payment: 0, due: 0, extra: 0, status: "PAID" },

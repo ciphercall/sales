@@ -74,7 +74,7 @@ const CompanyHeader = ({ date, challanNo }) => {
     title: "CHICKS DELIVERY INVOICE",
     name: "Demo Trading Ltd.",
     officeLines: [
-      "OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.",
+      "OFFICE: 123 Business Avenue, Suite 100, Demo City.",
       "Mobile : +880 1700-000001, +880 1700-000005, +880 1700-000006 (Office) +880 2-000-0000",
     ],
     farmLine:

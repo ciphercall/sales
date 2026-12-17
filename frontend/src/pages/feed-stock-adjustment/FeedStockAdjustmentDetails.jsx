@@ -53,8 +53,8 @@ const FeedStockAdjustmentDetails = () => {
             className="mx-auto mb-4 h-auto w-10"
           />
           <h2 className="text-xl font-bold">Demo Feed</h2>
-          <p>Head Office: Moghbazar, Dhaka, Bangladesh</p>
-          <p>Mobile: +880 1705463350</p>
+          <p>Head Office: Demo City, Demo Country</p>
+          <p>Mobile: +1 555 0100</p>
           <p>Email: support@demo.local</p>
           <p>Website: https://sales.ciphercall.dev</p>
         </div>

@@ -34,7 +34,7 @@ export default function PrintHeader({
               printLevel ? "text-sm" : "text-[10px] leading-tight",
             )}
           >
-            OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.
+            OFFICE: 123 Business Avenue, Suite 100, Demo City.
           </p>
           <p
             className={clsx(

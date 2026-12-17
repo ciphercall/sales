@@ -207,7 +207,7 @@ const TableDocument = ({
                 Demo Trading Ltd.
               </Text>
               <Text style={reportStyles.officeLine}>
-                <Text style={reportStyles.companyLabel}>OFFICE: </Text>123 Business Avenue, Suite 500, Dhaka-1217.
+                <Text style={reportStyles.companyLabel}>OFFICE: </Text>123 Business Avenue, Suite 100, Demo City.
                 +880 1700-000001 (Office) · +880 1700-000013 (IP)
               </Text>
               <Text style={reportStyles.companyLine}>

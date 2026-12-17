@@ -780,7 +780,7 @@ const NewPosPayment = ({
         <div className="mb-4 flex flex-col items-center gap-1">
           <p className="text-xl font-semibold">Sales Details</p>
           <p className="text-lg font-medium">
-            People's Poultry and Hatchery Limited
+            Demo Company
           </p>
           <p className="text-xs font-medium">{data.invoiceDate}</p>
           <p className="text-sm font-semibold">Sales Receipt</p>

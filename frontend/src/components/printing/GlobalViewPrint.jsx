@@ -41,7 +41,7 @@ export function ViewPrintHeader() {
         Demo Trading Ltd.
       </h1>
       <p style={{ fontSize: 10, lineHeight: "15px", margin: 0 }}>
-        <strong>OFFICE:</strong> 123 Business Avenue, Suite 500, Dhaka-1217. +880 1700-000001 (Office) · +880 1700-000013 (IP)
+        <strong>OFFICE:</strong> 123 Business Avenue, Suite 100, Demo City. +880 1700-000001 (Office) · +880 1700-000013 (IP)
       </p>
       <p style={{ fontSize: 10, lineHeight: "15px", margin: 0 }}>
         <strong>FACTORY:</strong> 45 Industrial Estate, Gazipur,

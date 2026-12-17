@@ -73,7 +73,7 @@ const CompanyHeaderPDF = ({
             Demo Trading Ltd.
           </Text>
           <Text style={{ textAlign: "center", fontSize: 9 }}>
-            OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.
+            OFFICE: 123 Business Avenue, Suite 100, Demo City.
           </Text>
           <Text style={{ textAlign: "center", fontSize: 9 }}>
             Mobile: +880 1700-000001, +880 1700-000005, +880 1700-000006 (Office) +880 2-000-0000

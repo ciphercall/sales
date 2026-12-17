@@ -217,19 +217,19 @@ const EggTransferChallan = () => {
                     <span>
                       {companyData?.addressEn
                         ? companyData?.addressEn
-                        : "Moghbazar, Dhaka, Bangladesh"}
+                        : "Demo City, Demo Country"}
                     </span>
                   </p>
                   <p className="text-sm">
                     <span className="font-semibold">Main Factory: </span>{" "}
-                    <span>Gazipur, Dhaka, Bangladesh</span>
+                    <span>Gazipur, Demo Country</span>
                   </p>
                   <p className="text-sm">
                     <span className="font-semibold">Phone: </span>{" "}
                     <span>
                       {companyData?.phone
                         ? companyData?.phone
-                        : "+880 1705463378"}
+                        : "+1 555 0100"}
                     </span>
                   </p>
                   <p className="text-sm">
@@ -237,7 +237,7 @@ const EggTransferChallan = () => {
                     <span>
                       {companyData?.mobile
                         ? companyData?.mobile
-                        : "+880 1705463390"}
+                        : "+1 555 0100"}
                     </span>
                   </p>
                   <p className="text-sm">
@@ -481,7 +481,7 @@ const EggTransferChallan = () => {
             >
               <span className="text-[13px] font-bold">Mobile: </span>
               <span className="text-[12px] font-bold">
-                {companyData?.mobile ? companyData?.mobile : "+880 1705463390"}
+                {companyData?.mobile ? companyData?.mobile : "+1 555 0100"}
               </span>
             </p>
             <p
@@ -497,7 +497,7 @@ const EggTransferChallan = () => {
                   3 123 Business Avenue
                   <br />
                   (NCC Bank Building)3rd Floor,
-                  <br /> Moghbazar, Dhaka-1217
+                  <br /> Demo City
                 </>
               )}
             </p>

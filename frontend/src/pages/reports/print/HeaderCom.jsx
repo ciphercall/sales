@@ -6,7 +6,7 @@ export default function HeaderCom() {
       </p>
 
       <p className="mt-2 text-center text-sm">
-        <span className="font-semibold">OFFICE:</span> 123 Business Avenue, Suite 500, Dhaka-1217.
+        <span className="font-semibold">OFFICE:</span> 123 Business Avenue, Suite 100, Demo City.
         <span className="font-semibold"> Phone:</span> +880 1700-000001 (Office),
         +880 1700-000013 (IP)
       </p>

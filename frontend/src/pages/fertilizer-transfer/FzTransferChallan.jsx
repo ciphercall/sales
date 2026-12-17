@@ -489,7 +489,7 @@ const FzTransferChallan = () => {
             >
               <span className="text-[13px] font-bold">Mobile: </span>
               <span className="text-[12px] font-bold">
-                {companyData?.mobile ? companyData?.mobile : "+880 1705463375"}
+                {companyData?.mobile ? companyData?.mobile : "+1 555 0100"}
               </span>
             </p>
             <p
@@ -505,7 +505,7 @@ const FzTransferChallan = () => {
                   3 123 Business Avenue
                   <br />
                   (NCC Bank Building)3rd Floor,
-                  <br /> Moghbazar, Dhaka-1217
+                  <br /> Demo City
                 </>
               )}
             </p>

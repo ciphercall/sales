@@ -8,7 +8,7 @@ const LetterHead = () => {
     <GenericLetterHead
       logo={logo}
       name="Demo Trading Ltd."
-      line1="OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.
+      line1="OFFICE: 123 Business Avenue, Suite 100, Demo City.
   +880 1700-000001 (Office) +880 1700-000013 (IP)"
       line2="FACTORY: 45 Industrial Estate, Gazipur, Mobile : +880 1700-000002"
     />
@@ -31,7 +31,7 @@ export default LetterHead;
 //       <div className="company-info">
 //         <h2 className="company-name">Demo Trading Ltd.</h2>
 //         <p className="company-line">
-//           OFFICE: 123 Business Avenue, Suite 500, Dhaka-1217.
+//           OFFICE: 123 Business Avenue, Suite 100, Demo City.
 //           <br />
 //           +880 1700-000001 (Office) | +880 1700-000013 (IP)
 //         </p>
